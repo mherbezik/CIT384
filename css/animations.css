@@ -1,0 +1,55 @@
+/* ==========================================================================
+   animations.css  —  MOTION
+   --------------------------------------------------------------------------
+   Two techniques from the course:
+   1) TRANSITIONS: animate between two states (e.g. normal → hover).
+      Already used on buttons/cards via "transition: ..."
+   2) KEYFRAMES: define a multi-step animation, then attach it with
+      the "animation" property.
+   ========================================================================== */
+
+/* ---------- Keyframes: floating shapes in the hero ----------
+   0% / 50% / 100% describe the element at that point in the animation. */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-30px) rotate(10deg); }
+}
+
+/* ---------- Keyframes: fade + slide up on page load ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero text animates in on load; animation-delay staggers each piece */
+.hero__eyebrow { animation: fade-up 0.8s ease both; }
+.hero__title   { animation: fade-up 0.8s 0.15s ease both; }
+.hero__text    { animation: fade-up 0.8s 0.3s ease both; }
+.hero__buttons { animation: fade-up 0.8s 0.45s ease both; }
+/* "both" = apply the first keyframe before start and keep the last after */
+
+/* ---------- Scroll reveal ----------
+   Add class="reveal" to anything in the HTML. It starts invisible; main.js
+   adds .is-visible when it scrolls into view (JS toggles a class → CSS
+   does the animating).
+   The "js" class is added to <html> by main.js so that, if JavaScript
+   fails to load, content is NOT left invisible. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Typing cursor blink (decorative) ---------- */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;   /* steps() = jumpy, not smooth */
+}

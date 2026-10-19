@@ -1,0 +1,155 @@
+/* ==========================================================================
+   main.js  —  SMALL BITS OF INTERACTIVITY
+   --------------------------------------------------------------------------
+   Course idea: HTML = structure, CSS = style, JS = interactivity.
+   Best practice used here: JS doesn't style anything directly. It only adds
+   or removes CLASS NAMES, and the CSS decides what those classes look like.
+   Everything is wrapped in small, separate functions so you can delete
+   any feature you don't want.
+   ========================================================================== */
+
+/* Tell CSS that JavaScript is running (see .js .reveal in animations.css) */
+document.documentElement.classList.add("js");
+
+/* --------------------------------------------------------------------------
+   1. THEME SWITCHER
+   -------------------------------------------------------------------------- */
+// EDIT ME: list of theme names. Each must match a [data-theme="..."] block in
+// css/variables.css. "light" is the default :root theme (no attribute needed).
+const THEMES = ["light", "dark", "ocean", "sunset"];
+
+function initThemeSwitcher() {
+  const button = document.querySelector("#theme-toggle");
+  if (!button) return;
+
+  // localStorage remembers the choice between visits. try/catch protects
+  // against browsers that block storage.
+  let current = "light";
+  try {
+    current = localStorage.getItem("theme") || "light";
+  } catch (e) {}
+
+  applyTheme(current);
+
+  button.addEventListener("click", () => {
+    // Move to the next theme in the list, wrapping back to the start.
+    const nextIndex = (THEMES.indexOf(current) + 1) % THEMES.length;
+    current = THEMES[nextIndex];
+    applyTheme(current);
+    try {
+      localStorage.setItem("theme", current);
+    } catch (e) {}
+  });
+
+  function applyTheme(name) {
+    // Setting data-theme on <html> activates the matching CSS variables.
+    document.documentElement.setAttribute("data-theme", name);
+    button.setAttribute("aria-label", `Theme: ${name}. Click to change.`);
+    button.title = `Theme: ${name}`;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. STICKY HEADER: transparent at the top, solid after scrolling
+   -------------------------------------------------------------------------- */
+function initStickyHeader() {
+  const header = document.querySelector(".header");
+  if (!header) return;
+
+  function update() {
+    // window.scrollY = how many pixels we've scrolled down.
+    // classList.toggle(name, true/false) adds or removes the class.
+    header.classList.toggle("header--transparent", window.scrollY < 20);
+  }
+
+  update(); // run once on page load
+  window.addEventListener("scroll", update, { passive: true });
+}
+
+/* --------------------------------------------------------------------------
+   3. MOBILE MENU (hamburger)
+   -------------------------------------------------------------------------- */
+function initMobileMenu() {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".nav");
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("nav--open");
+    // aria-expanded tells screen readers whether the menu is open.
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Close the menu after tapping a link
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      nav.classList.remove("nav--open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   4. REVEAL ON SCROLL
+   IntersectionObserver tells us when an element enters the screen.
+   -------------------------------------------------------------------------- */
+function initRevealOnScroll() {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    // Very old browser: just show everything.
+    items.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target); // animate only once
+        }
+      });
+    },
+    { threshold: 0.15 } // fire when 15% of the element is visible
+  );
+
+  items.forEach((el) => observer.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   5. FOOTER YEAR (so you never have to update the copyright year)
+   -------------------------------------------------------------------------- */
+function initYear() {
+  const el = document.querySelector("#year");
+  if (el) el.textContent = new Date().getFullYear();
+}
+
+/* --------------------------------------------------------------------------
+   6. CONTACT FORM (demo only)
+   There's no server, so we just show a friendly message. To make it real,
+   point the form's action="" at a form service (e.g. Formspree) and delete
+   this function.
+   -------------------------------------------------------------------------- */
+function initContactForm() {
+  const form = document.querySelector("#contact-form");
+  const message = document.querySelector("#form-message");
+  if (!form || !message) return;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault(); // stop the page from reloading
+    message.textContent = "Thanks! (This is a demo form - nothing was sent.)";
+    form.reset();
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Start everything once the page's HTML has loaded
+   -------------------------------------------------------------------------- */
+document.addEventListener("DOMContentLoaded", () => {
+  initThemeSwitcher();
+  initStickyHeader();
+  initMobileMenu();
+  initRevealOnScroll();
+  initYear();
+  initContactForm();
+});

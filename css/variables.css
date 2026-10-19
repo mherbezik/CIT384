@@ -1,0 +1,101 @@
+/* ==========================================================================
+   variables.css  —  THE THEME FILE
+   --------------------------------------------------------------------------
+   Technique: CSS Custom Properties (a.k.a. CSS variables).
+   You define a value once (--color-accent: #...) and reuse it anywhere with
+   var(--color-accent). Change it here and the WHOLE site updates.
+
+   :root = the <html> element, so variables defined here are available to
+   every element on the page ("root scope").
+
+   TO RETHEME: edit the values below, or add a new [data-theme="..."] block
+   at the bottom. The theme button in the header cycles through the themes
+   listed in js/main.js (THEMES array).
+   ========================================================================== */
+
+:root {
+  /* ---------- Colors (default "light" theme) ---------- */
+  --color-bg: #fdf8f3;            /* page background */
+  --color-surface: #ffffff;       /* cards, panels */
+  --color-text: #2b2a33;          /* main text */
+  --color-text-muted: #6b6978;    /* secondary text */
+  --color-accent: #ff6b6b;        /* buttons, links, highlights */
+  --color-accent-2: #4ecdc4;      /* second highlight color */
+  --color-border: #e8e0d8;        /* thin lines */
+
+  /* A gradient built from the accent colors (used in the hero + buttons).
+     Gradients are "background-image" values, so we store the whole thing. */
+  --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+
+  /* ---------- Typography ----------
+     rem units are relative to the root font size (16px by default), so the
+     whole scale grows if a visitor increases their browser font size. */
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --fs-base: 1rem;
+  --fs-small: 0.875rem;
+  --fs-h3: 1.35rem;
+  --fs-h2: clamp(1.75rem, 4vw, 2.5rem);   /* clamp(min, preferred, max) = fluid size */
+  --fs-h1: clamp(2.25rem, 8vw, 4.5rem);   /* vw = % of viewport width */
+  --line-height: 1.7;
+
+  /* ---------- Spacing scale (use these instead of random numbers) ---------- */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* ---------- Shape & depth ---------- */
+  --radius: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);   /* box-shadow: x y blur color */
+
+  /* ---------- Layout ---------- */
+  --container-width: 1100px;   /* max width of page content */
+  --header-height: 4rem;
+
+  /* ---------- Motion ---------- */
+  --transition: 0.3s ease;     /* reused for every hover effect */
+}
+
+/* ==========================================================================
+   ALTERNATE THEMES
+   --------------------------------------------------------------------------
+   The <html> tag gets a data-theme="dark" attribute (JS does this).
+   These blocks only override the variables that change; everything else is
+   inherited from :root above.
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --color-bg: #14131a;
+  --color-surface: #1e1d27;
+  --color-text: #f1eff7;
+  --color-text-muted: #a5a2b5;
+  --color-accent: #b79cff;
+  --color-accent-2: #5ee7df;
+  --color-border: #34324280;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="ocean"] {
+  --color-bg: #eef7fb;
+  --color-surface: #ffffff;
+  --color-text: #12303f;
+  --color-text-muted: #51707f;
+  --color-accent: #0077b6;
+  --color-accent-2: #00b4d8;
+  --color-border: #cfe5ee;
+}
+
+[data-theme="sunset"] {
+  --color-bg: #fff3e6;
+  --color-surface: #fffaf4;
+  --color-text: #3b1f2b;
+  --color-text-muted: #7d5a67;
+  --color-accent: #e63946;
+  --color-accent-2: #f4a261;
+  --color-border: #f1d9c3;
+}

@@ -1,0 +1,226 @@
+/* ==========================================================================
+   layout.css  —  PAGE STRUCTURE
+   --------------------------------------------------------------------------
+   Header, navigation, sections, grids, footer, and responsive breakpoints.
+   Naming follows BEM (Block__Element--Modifier):
+     .header            = a block (standalone component)
+     .header__nav       = an element that lives inside the block
+     .header--transparent = a modifier (a variation of the block)
+   ========================================================================== */
+
+/* ---------- Container ----------
+   Centers content and caps its width. max-width + margin auto is the
+   classic "flexible layout" trick: it shrinks on small screens by itself. */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;                 /* left + right margin = auto → centered */
+  padding-inline: var(--space-md);
+}
+
+/* ---------- Sticky header ----------
+   position: sticky keeps it stuck to the top while scrolling.
+   JS adds .header--transparent when you're at the very top of the page. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;                        /* sits above other content */
+  height: var(--header-height);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition), box-shadow var(--transition);
+
+  /* Native CSS nesting: child rules live inside the parent rule. */
+  &.header--transparent {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  /* Flexbox: logo on the left, nav on the right.
+     justify-content = main axis (horizontal), align-items = cross axis. */
+  & .header__inner {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  & .header__logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    &:hover { color: var(--color-accent); text-decoration: none; }
+  }
+
+  & .header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);              /* gap = space between flex items */
+  }
+}
+
+/* ---------- Navigation ---------- */
+.nav__list {
+  display: flex;
+  gap: var(--space-lg);
+
+  & a {
+    color: var(--color-text);
+    font-weight: 500;
+    padding-block: var(--space-sm);
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--transition), color var(--transition);
+
+    &:hover {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+      text-decoration: none;
+    }
+  }
+}
+
+/* Hamburger button is hidden on desktop (shown in the media query below) */
+.nav-toggle { display: none; }
+
+/* ---------- Sections ---------- */
+.section {
+  padding-block: var(--space-xl);
+
+  /* Alternate background for visual rhythm: add class "section--alt" */
+  &.section--alt { background-color: var(--color-surface); }
+}
+
+.section__title {
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.section__subtitle {
+  max-width: 55ch;                     /* ch = width of the "0" character */
+  margin: 0 auto var(--space-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Hero ----------
+   Flexbox centering (justify + align center) inside a viewport-tall box. */
+.hero {
+  /* Pull the hero up underneath the sticky header so the
+     transparent header floats over it. */
+  margin-top: calc(var(--header-height) * -1);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--header-height) + var(--space-lg)) var(--space-md) var(--space-lg);
+  background: var(--gradient-accent);   /* backgrounds: gradient */
+  color: #fff;
+  position: relative;
+  overflow: hidden;                      /* clips the floating shapes */
+}
+
+/* ---------- Two-column "About" layout (flexbox) ---------- */
+.about {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+
+  & .about__media { flex: 1; }           /* flex: 1 → equal share of space */
+  & .about__text  { flex: 1.5; }         /* text column gets more room */
+}
+
+/* ---------- CSS Grid layouts ----------
+   Grid is 2-dimensional (rows AND columns). The magic line below:
+   repeat(auto-fit, minmax(240px, 1fr))
+   = "make as many columns as fit, each at least 240px wide, sharing leftover
+      space equally". No media query needed - it's responsive by itself. */
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Gallery grid: bigger "featured" tiles span 2 columns/rows */
+.grid--gallery {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-auto-rows: 180px;
+  gap: var(--space-md);
+
+  & .tile--wide { grid-column: span 2; }
+  & .tile--tall { grid-row: span 2; }
+}
+
+/* ---------- Contact layout (flexbox) ---------- */
+.contact {
+  display: flex;
+  gap: var(--space-xl);
+
+  & .contact__info { flex: 1; }
+  & .contact__form { flex: 1.2; }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding-block: var(--space-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN — MEDIA QUERIES
+   --------------------------------------------------------------------------
+   @media (max-width: 768px) = "apply these rules only when the screen is
+   768px wide or narrower". Common breakpoints: 768px (tablet), 480px (phone).
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* Stack side-by-side flex layouts into a column */
+  .about,
+  .contact {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  /* Show hamburger, turn the nav into a dropdown panel */
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    max-height: 0;                       /* collapsed */
+    overflow: hidden;
+    transition: max-height var(--transition);
+
+    /* JS toggles .nav--open */
+    &.nav--open { max-height: 24rem; }
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-md);
+
+    & a { display: block; padding: var(--space-sm) 0; }
+  }
+
+  .section { padding-block: var(--space-lg); }
+}
+
+@media (max-width: 480px) {
+  .grid--gallery .tile--wide { grid-column: span 1; }
+}

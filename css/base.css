@@ -1,0 +1,103 @@
+/* ==========================================================================
+   base.css  —  RESET + GLOBAL DEFAULTS
+   --------------------------------------------------------------------------
+   Styles that apply to the whole page. Nothing here is specific to one
+   section. Colors/sizes all come from variables.css.
+   ========================================================================== */
+
+/* ---------- Universal selector + reset ----------
+   "*" matches every element. We remove the browser's default margins/padding
+   and set box-sizing to border-box so that width INCLUDES padding + border.
+   (Box model: content + padding + border + margin. border-box makes sizing
+   far easier to predict.) */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Smooth scrolling ----------
+   One line makes in-page links (#about, #contact...) glide instead of jump. */
+html {
+  scroll-behavior: smooth;
+  /* Offset so sticky header doesn't cover section titles after a jump.
+     calc() does math with mixed units. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-md));
+}
+
+/* ---------- Body ---------- */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;               /* vh = 1% of viewport height */
+  /* Smoothly fade colors when switching themes */
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+/* ---------- Media ---------- */
+img, svg {
+  max-width: 100%;   /* images never overflow their container (responsive) */
+  display: block;    /* removes the tiny gap under inline images */
+}
+
+ul { list-style: none; }
+
+/* ---------- Links (all four states) ----------
+   Pseudo-classes target a link's state: :hover (mouse over), :focus-visible
+   (keyboard focus), :active (being clicked), :visited (already seen). */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover { color: var(--color-accent-2); text-decoration: underline; }
+a:active { opacity: 0.8; }
+a:visited { color: var(--color-accent); }
+
+/* Visible keyboard focus = better accessibility */
+:focus-visible {
+  outline: 3px solid var(--color-accent-2);
+  outline-offset: 3px;
+}
+
+/* Inline emphasis tags from the HTML lessons */
+mark {
+  background: var(--gradient-accent);
+  color: #fff;
+  padding: 0 0.3em;
+  border-radius: 4px;
+}
+
+/* ---------- Utility: screen-reader-only text ----------
+   Hidden visually but still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Respect visitors who ask their OS for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

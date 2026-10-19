@@ -1,0 +1,346 @@
+/* ==========================================================================
+   components.css  —  REUSABLE PIECES
+   --------------------------------------------------------------------------
+   Buttons, cards, tags, gallery tiles, progress bars, forms, etc.
+   Each one is a BEM "block" you can reuse anywhere in the HTML.
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;               /* inline-block = sits in a line but accepts width/padding */
+  padding: 0.75em 1.75em;              /* em = relative to this element's font size */
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--gradient-accent);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+
+  &:hover {
+    transform: translateY(-3px);       /* lift up slightly */
+    box-shadow: var(--shadow-md);
+    color: #fff;
+    text-decoration: none;
+  }
+  &:active { transform: translateY(0); }
+
+  /* Modifier: outlined button for secondary actions */
+  &.btn--outline {
+    background: transparent;
+    color: inherit;
+    border-color: currentColor;
+    box-shadow: none;
+  }
+}
+
+/* Round icon-only button (theme toggle, hamburger) */
+.icon-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+  transition: transform var(--transition), color var(--transition);
+
+  &:hover { transform: rotate(15deg) scale(1.1); color: var(--color-accent); }
+}
+
+/* ---------- Hero content ---------- */
+.hero__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: var(--fs-small);
+  opacity: 0.9;
+}
+.hero__title { margin-block: var(--space-md); }
+.hero__text {
+  max-width: 40ch;
+  margin: 0 auto var(--space-lg);
+  font-size: 1.15rem;
+}
+.hero__buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;                       /* items wrap to next line if no room */
+  gap: var(--space-md);
+}
+
+/* Decorative floating circles (pure CSS shapes + keyframe animation) */
+.hero__shape {
+  position: absolute;                    /* positioned relative to .hero */
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  animation: float 8s ease-in-out infinite;   /* see animations.css */
+  pointer-events: none;
+
+  &.hero__shape--1 { width: 18vw; height: 18vw; top: 12%; left: 6%; }
+  &.hero__shape--2 { width: 10vw; height: 10vw; bottom: 14%; right: 10%; animation-delay: -3s; }
+  &.hero__shape--3 { width: 6vw;  height: 6vw;  top: 25%; right: 22%; animation-delay: -5s; }
+}
+
+/* ---------- About: avatar (inline SVG / image in a circle) ---------- */
+.avatar {
+  width: min(100%, 320px);               /* min() picks the smaller value */
+  aspect-ratio: 1;                       /* keeps it perfectly square */
+  margin-inline: auto;
+  border-radius: 50%;
+  border: 6px solid var(--color-surface);
+  box-shadow: var(--shadow-md);
+  background: var(--gradient-accent);
+  display: grid;
+  place-items: center;                   /* grid shortcut: center both ways */
+  color: #fff;
+  font-size: 5rem;
+  overflow: hidden;
+
+  & img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* ---------- Tags / chips ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.tag {
+  padding: 0.25em 0.9em;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   CARD  —  uses CONTAINER QUERIES
+   --------------------------------------------------------------------------
+   Media queries look at the SCREEN width. Container queries look at the
+   width of the card's own PARENT. So the same card re-arranges itself
+   depending on where you put it (narrow column vs wide column).
+   Steps: 1) mark the parent with container-type  2) write @container rules.
+   ========================================================================== */
+.card-wrap {
+  container-type: inline-size;           /* "watch my width" */
+  container-name: card;
+}
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;                /* default: stacked */
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+  }
+
+  & .card__icon {
+    font-size: 2rem;
+    background: var(--gradient-accent);
+    /* Gradient text trick: clip the background to the text shape */
+    -webkit-background-clip: text;       /* vendor prefix for older browsers */
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* cqw = container query width: 1cqw = 1% of the .card-wrap width.
+     So the title scales with its container, not the viewport. */
+  & .card__title { font-size: clamp(1.1rem, 6cqw, 1.6rem); }
+
+  & .card__text { color: var(--color-text-muted); }
+}
+
+/* When the wrapper is at least 420px wide, lay the card out sideways */
+@container card (min-width: 420px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* ---------- Gallery tiles ----------
+   Each tile is a colored gradient placeholder. Swap in a real <img>
+   (see the comment in index.html). The CSS filter grayscale + blur are
+   removed on hover. */
+.tile {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--tile-from, #ff9a9e), var(--tile-to, #fad0c4));
+  display: grid;
+  place-items: end start;
+  padding: var(--space-md);
+  color: #fff;
+  margin: 0;                              /* <figure> has default margin */
+  filter: grayscale(60%);                 /* CSS filter */
+  transition: filter var(--transition), transform var(--transition);
+
+  &:hover { filter: grayscale(0); transform: scale(1.03); }
+
+  & img {
+    position: absolute;
+    inset: 0;                             /* shorthand for top/right/bottom/left: 0 */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  & .tile__caption {
+    position: relative;                   /* sits above the image */
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Progress & meter (native HTML elements) ---------- */
+.skill {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+
+  & label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+  }
+
+  & progress {
+    width: 100%;
+    height: 0.85rem;
+    appearance: none;                      /* remove default browser look */
+    border: none;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: var(--color-border);
+  }
+  /* Pseudo-elements style the inside parts (browser-specific names) */
+  & progress::-webkit-progress-bar   { background: var(--color-border); }
+  & progress::-webkit-progress-value { background: var(--gradient-accent); }
+  & progress::-moz-progress-bar      { background: var(--gradient-accent); }
+}
+
+/* ---------- details / summary (accordion with zero JavaScript) ---------- */
+.accordion {
+  max-width: 700px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-sm);
+
+  & details {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+
+    &[open] { box-shadow: var(--shadow-sm); }
+  }
+
+  & summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style-position: outside;
+    &:hover { color: var(--color-accent); }
+  }
+
+  & details p { margin-top: var(--space-sm); color: var(--color-text-muted); }
+}
+
+/* ---------- Popover (native, no JS) ---------- */
+.popover {
+  padding: var(--space-md) var(--space-lg);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  max-width: 28ch;
+
+  /* The ::backdrop pseudo-element is the dim layer behind a popover/dialog */
+  &::backdrop { background: rgba(0, 0, 0, 0.3); }
+}
+
+/* ---------- Table ("Currently into..." list) ---------- */
+.table-wrap { overflow-x: auto; }          /* lets the table scroll on tiny screens */
+
+.table {
+  width: 100%;
+  max-width: 700px;
+  margin-inline: auto;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+
+  & th, & td { padding: var(--space-md); text-align: left; }
+  & thead { background: var(--gradient-accent); color: #fff; }
+  /* :nth-child(even) = every second row → zebra striping */
+  & tbody tr:nth-child(even) { background: var(--color-bg); }
+  & tbody tr:hover { background: var(--color-border); }
+}
+
+/* ---------- Form ---------- */
+.form {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+
+  & .form__group { display: grid; gap: var(--space-xs); }
+  & label { font-weight: 500; }
+
+  & input[type="text"],
+  & input[type="email"],
+  & select,
+  & textarea {
+    width: 100%;
+    padding: 0.7em 1em;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+
+    /* :focus = when the field is selected */
+    &:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+    }
+  }
+
+  & textarea { resize: vertical; min-height: 7rem; }
+
+  & .form__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  & input[type="range"],
+  & input[type="color"] { accent-color: var(--color-accent); }
+
+  & fieldset { border: 1px solid var(--color-border); border-radius: 10px; padding: var(--space-md); }
+  & legend  { padding-inline: var(--space-sm); font-weight: 500; }
+}

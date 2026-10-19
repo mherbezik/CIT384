@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<!--
+  index.html — THE PAGE CONTENT
+  ============================================================================
+  How to customize:
+    • Search this file for  "EDIT ME"  — those are the spots meant for your
+      own words, links, and interests.
+    • To add another card/tile/row, copy an existing one and paste it next to
+      the original.
+    • Colors, fonts and spacing live in css/variables.css, not here.
+
+  Concepts used in this file (from the HTML/CSS course material):
+    HTML5 doctype, head/meta tags, semantic elements (header, nav, main,
+    section, article, figure, footer), classes & IDs, lists, anchors,
+    images, tables, forms & input types, datalist, details/summary, popover,
+    progress, inline SVG, global attributes, and BEM class naming.
+-->
+<!-- lang helps screen readers + search engines -->
+<html lang="en">
+  <head>
+    <!-- Character encoding: lets the page show emoji and accents correctly -->
+    <meta charset="UTF-8" />
+    <!-- Viewport tag: REQUIRED for responsive design on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- EDIT ME: page title (shows in the browser tab) and search description -->
+    <title>Your Name | Personal Portfolio</title>
+    <meta name="description" content="A personal portfolio about my interests, hobbies and projects." />
+    <meta name="author" content="Your Name" />
+
+    <!-- Tiny emoji favicon, no image file needed (SVG inside a data URL) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>"
+    />
+
+    <!-- Google Fonts: the Poppins web font (weights 300-700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome icons via CDN. Use them like: <i class="fa-solid fa-star"></i>
+         Browse free icons at fontawesome.com/icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Our CSS: external stylesheets, split by job.
+         ORDER MATTERS: variables first, then base, then the rest. -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+
+    <!-- defer = download now, run after the HTML is ready -->
+    <script src="js/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ======================= HEADER + NAV ======================= -->
+    <header class="header header--transparent">
+      <div class="container header__inner">
+        <!-- EDIT ME: your name or nickname -->
+        <a href="#home" class="header__logo">Your<span style="color: var(--color-accent)">Name</span></a>
+
+        <div class="header__actions">
+          <!-- nav = semantic element for main navigation links.
+               href="#about" jumps to the element with id="about". -->
+          <nav class="nav" id="main-nav" aria-label="Main">
+            <ul class="nav__list">
+              <li><a href="#about">About</a></li>
+              <li><a href="#interests">Interests</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#currently">Currently</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <!-- Theme button (logic in js/main.js) -->
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Change theme">
+            <i class="fa-solid fa-palette"></i>
+          </button>
+
+          <!-- Hamburger: only visible on small screens (see layout.css) -->
+          <button
+            class="icon-btn nav-toggle"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="main-nav"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- main = the unique content of the page (only one per page) -->
+    <main>
+      <!-- ======================= HERO ======================= -->
+      <section class="hero" id="home">
+        <!-- Decorative shapes: aria-hidden hides them from screen readers -->
+        <span class="hero__shape hero__shape--1" aria-hidden="true"></span>
+        <span class="hero__shape hero__shape--2" aria-hidden="true"></span>
+        <span class="hero__shape hero__shape--3" aria-hidden="true"></span>
+
+        <div class="container">
+          <!-- EDIT ME: greeting, headline, one-line intro -->
+          <p class="hero__eyebrow">Hello, I'm</p>
+          <h1 class="hero__title">Your Name<span class="cursor" aria-hidden="true">|</span></h1>
+          <p class="hero__text">
+            Welcome to my little corner of the internet. I like making things,
+            learning new stuff, and sharing what I love.
+          </p>
+          <div class="hero__buttons">
+            <a href="#about" class="btn">Get to know me</a>
+            <a href="#contact" class="btn btn--outline">Say hi</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= ABOUT ======================= -->
+      <section class="section" id="about">
+        <div class="container">
+          <h2 class="section__title reveal">About Me</h2>
+          <p class="section__subtitle reveal">A little bit of the story behind the page.</p>
+
+          <div class="about reveal">
+            <div class="about__media">
+              <!-- EDIT ME: replace this emoji with your photo:
+                   <div class="avatar"><img src="images/me.jpg" alt="Photo of me" /></div> -->
+              <div class="avatar" role="img" aria-label="Avatar placeholder">🙂</div>
+            </div>
+
+            <div class="about__text">
+              <!-- EDIT ME: write a few sentences about yourself.
+                   <strong>, <em> and <mark> are inline emphasis tags. -->
+              <h3>Hi there! 👋</h3>
+              <p>
+                I'm a curious person who loves <strong>learning by doing</strong>.
+                This is where I put the things I'm into: <em>hobbies, projects,
+                favorites</em>, and whatever I'm currently <mark>obsessed</mark> with.
+              </p>
+              <p>
+                Swap this paragraph for your own story. Keep it casual, this
+                isn't a resume.
+              </p>
+
+              <!-- EDIT ME: quick-fact chips. Copy/paste a <li> to add more. -->
+              <ul class="tags" aria-label="Quick facts">
+                <li class="tag"><i class="fa-solid fa-location-dot"></i> Somewhere sunny</li>
+                <li class="tag"><i class="fa-solid fa-mug-hot"></i> Coffee or tea?</li>
+                <li class="tag"><i class="fa-solid fa-language"></i> Languages I speak</li>
+              </ul>
+
+              <!-- Popover: opens a little box with ZERO JavaScript.
+                   The button's popovertarget must match the box's id. -->
+              <p style="margin-top: var(--space-md)">
+                <button class="btn btn--outline" popovertarget="fun-fact" type="button" style="color: var(--color-accent)">
+                  Random fun fact
+                </button>
+              </p>
+              <div id="fun-fact" class="popover" popover>
+                <!-- EDIT ME: your fun fact -->
+                <p>🎉 Put a surprising fact about yourself here!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= INTERESTS (Grid + container-query cards) ======================= -->
+      <section class="section section--alt" id="interests">
+        <div class="container">
+          <h2 class="section__title reveal">Things I Love</h2>
+          <p class="section__subtitle reveal">
+            Resize your window: each card re-arranges based on how much room it
+            has (a CSS container query).
+          </p>
+
+          <!-- .grid auto-creates as many columns as fit -->
+          <div class="grid">
+            <!-- EDIT ME: one .card-wrap per interest.
+                 Change the icon (fa-...), title and text. Copy/paste to add more. -->
+            <div class="card-wrap reveal">
+              <article class="card">
+                <i class="card__icon fa-solid fa-gamepad" aria-hidden="true"></i>
+                <div>
+                  <h3 class="card__title">Games</h3>
+                  <p class="card__text">Favorite games, genres, or the one you can't stop replaying.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="card-wrap reveal">
+              <article class="card">
+                <i class="card__icon fa-solid fa-music" aria-hidden="true"></i>
+                <div>
+                  <h3 class="card__title">Music</h3>
+                  <p class="card__text">Artists, playlists, instruments you play or want to learn.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="card-wrap reveal">
+              <article class="card">
+                <i class="card__icon fa-solid fa-camera" aria-hidden="true"></i>
+                <div>
+                  <h3 class="card__title">Photography</h3>
+                  <p class="card__text">What you like to shoot, and where.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="card-wrap reveal">
+              <article class="card">
+                <i class="card__icon fa-solid fa-person-hiking" aria-hidden="true"></i>
+                <div>
+                  <h3 class="card__title">The Outdoors</h3>
+                  <p class="card__text">Trails, camping, sports, anything outside.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Progress bars: <progress value="70" max="100"> -->
+          <h3 style="text-align: center; margin-block: var(--space-xl) var(--space-lg)" class="reveal">
+            Things I'm Getting Better At
+          </h3>
+          <div style="max-width: 600px; margin-inline: auto" class="reveal">
+            <!-- EDIT ME: change the label, the number shown, and value="" -->
+            <div class="skill">
+              <label for="skill-1"><span>Guitar</span><span>60%</span></label>
+              <progress id="skill-1" value="60" max="100">60%</progress>
+            </div>
+            <div class="skill">
+              <label for="skill-2"><span>Cooking</span><span>80%</span></label>
+              <progress id="skill-2" value="80" max="100">80%</progress>
+            </div>
+            <div class="skill">
+              <label for="skill-3"><span>Drawing</span><span>35%</span></label>
+              <progress id="skill-3" value="35" max="100">35%</progress>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= GALLERY (CSS Grid + figure/figcaption) ======================= -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <h2 class="section__title reveal">Gallery</h2>
+          <p class="section__subtitle reveal">Photos, art, screenshots, anything visual. Hover for color.</p>
+
+          <div class="grid grid--gallery reveal">
+            <!-- EDIT ME: each tile is a <figure>. Right now they're colored
+                 gradients (--tile-from / --tile-to). To use a real photo,
+                 add this inside the figure, before the figcaption:
+                   <img src="images/photo1.jpg" alt="Describe the photo" />
+                 Add class tile--wide or tile--tall to make a tile bigger. -->
+            <figure class="tile tile--wide tile--tall" style="--tile-from: #ff9a9e; --tile-to: #fecfef">
+              <figcaption class="tile__caption">Featured</figcaption>
+            </figure>
+            <figure class="tile" style="--tile-from: #a1c4fd; --tile-to: #c2e9fb">
+              <figcaption class="tile__caption">Sky</figcaption>
+            </figure>
+            <figure class="tile" style="--tile-from: #84fab0; --tile-to: #8fd3f4">
+              <figcaption class="tile__caption">Trail</figcaption>
+            </figure>
+            <figure class="tile tile--wide" style="--tile-from: #fbc2eb; --tile-to: #a6c1ee">
+              <figcaption class="tile__caption">Sunset</figcaption>
+            </figure>
+            <figure class="tile" style="--tile-from: #f6d365; --tile-to: #fda085">
+              <figcaption class="tile__caption">Food</figcaption>
+            </figure>
+            <figure class="tile tile--tall" style="--tile-from: #cfd9df; --tile-to: #e2ebf0">
+              <figcaption class="tile__caption">City</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= CURRENTLY (table + details) ======================= -->
+      <section class="section section--alt" id="currently">
+        <div class="container">
+          <h2 class="section__title reveal">Currently</h2>
+          <p class="section__subtitle reveal">What's on my radar right now.</p>
+
+          <!-- Table: use for real tabular data (rows + columns).
+               thead = header row, tbody = body rows. -->
+          <div class="table-wrap reveal">
+            <table class="table">
+              <caption class="sr-only">Things I'm currently into</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Right now</th>
+                  <th scope="col">Rating</th>
+                </tr>
+              </thead>
+              <!-- EDIT ME: copy a <tr> to add rows -->
+              <tbody>
+                <tr>
+                  <td><i class="fa-solid fa-book"></i> Reading</td>
+                  <td>A book title</td>
+                  <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                  <td><i class="fa-solid fa-film"></i> Watching</td>
+                  <td>A show or movie</td>
+                  <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                  <td><i class="fa-solid fa-headphones"></i> Listening</td>
+                  <td>An album or podcast</td>
+                  <td>⭐⭐⭐⭐</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- details/summary = click-to-expand sections, no JS -->
+          <h3 style="text-align: center; margin-block: var(--space-xl) var(--space-lg)" class="reveal">
+            Ask Me Anything
+          </h3>
+          <div class="accordion reveal">
+            <!-- EDIT ME: questions + answers. Add the attribute "open" to
+                 <details> to have one start expanded. -->
+            <details open>
+              <summary>What are you into lately?</summary>
+              <p>Write your answer here.</p>
+            </details>
+            <details>
+              <summary>What's a hobby you want to try?</summary>
+              <p>Write your answer here.</p>
+            </details>
+            <details>
+              <summary>Best thing you've made?</summary>
+              <p>Write your answer here.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= CONTACT (form elements) ======================= -->
+      <section class="section" id="contact">
+        <div class="container">
+          <h2 class="section__title reveal">Say Hi</h2>
+          <p class="section__subtitle reveal">Send me a message, or tell me what to check out.</p>
+
+          <div class="contact reveal">
+            <div class="contact__info">
+              <h3>Find me online</h3>
+              <!-- EDIT ME: real links. mailto: opens the visitor's email app. -->
+              <ul style="margin-top: var(--space-md); display: grid; gap: var(--space-sm)">
+                <li><i class="fa-solid fa-envelope"></i> <a href="mailto:you@example.com">you@example.com</a></li>
+                <li><i class="fa-brands fa-github"></i> <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+                <li><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+              </ul>
+            </div>
+
+            <!-- Demo form (js/main.js stops it from actually submitting) -->
+            <form class="form contact__form" id="contact-form">
+              <div class="form__group">
+                <label for="name">Name</label>
+                <!-- placeholder = hint text, required = browser checks it for you -->
+                <input type="text" id="name" name="name" placeholder="Your name" required />
+              </div>
+
+              <div class="form__group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="form__group">
+                <label for="topic">Topic</label>
+                <!-- datalist = suggestions, but visitors can still type their own -->
+                <input type="text" id="topic" name="topic" list="topic-list" placeholder="Pick or type one" />
+                <datalist id="topic-list">
+                  <option value="Just saying hi"></option>
+                  <option value="Recommendation"></option>
+                  <option value="Collaboration"></option>
+                </datalist>
+              </div>
+
+              <div class="form__group">
+                <label for="mood">Mood</label>
+                <select id="mood" name="mood">
+                  <option value="great">Great 😄</option>
+                  <option value="okay">Okay 🙂</option>
+                  <option value="meh">Meh 😐</option>
+                </select>
+              </div>
+
+              <fieldset>
+                <legend>Reply by</legend>
+                <div class="form__row">
+                  <label><input type="radio" name="reply" value="email" checked /> Email</label>
+                  <label><input type="radio" name="reply" value="text" /> Text</label>
+                </div>
+              </fieldset>
+
+              <div class="form__group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="What's up?"></textarea>
+              </div>
+
+              <button class="btn" type="submit">Send</button>
+              <!-- aria-live: screen readers announce text that appears here -->
+              <p id="form-message" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer class="footer">
+      <div class="container">
+        <!-- EDIT ME: social icons -->
+        <div class="social">
+          <a href="https://github.com/" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+          <a href="https://instagram.com/" class="icon-btn" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+          <a href="mailto:you@example.com" class="icon-btn" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+        <!-- &copy; is an HTML entity for the © symbol; the year is filled in by JS -->
+        <p>&copy; <span id="year">2026</span> Your Name. Built with HTML, CSS &amp; a little JS.</p>
+      </div>
+    </footer>
+  </body>
+</html>
