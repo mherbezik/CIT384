@@ -15,8 +15,8 @@ document.documentElement.classList.add("js");
    1. THEME SWITCHER
    -------------------------------------------------------------------------- */
 // EDIT ME: list of theme names. Each must match a [data-theme="..."] block in
-// css/variables.css. "light" is the default :root theme (no attribute needed).
-const THEMES = ["light", "dark", "ocean", "sunset"];
+// css/variables.css. "hud" is the default :root theme (no block needed).
+const THEMES = ["hud", "amber", "violet", "daylight"];
 
 function initThemeSwitcher() {
   const button = document.querySelector("#theme-toggle");
@@ -24,9 +24,11 @@ function initThemeSwitcher() {
 
   // localStorage remembers the choice between visits. try/catch protects
   // against browsers that block storage.
-  let current = "light";
+  let current = "hud";
   try {
-    current = localStorage.getItem("theme") || "light";
+    current = localStorage.getItem("theme") || "hud";
+    // Ignore a saved theme that no longer exists in THEMES
+    if (!THEMES.includes(current)) current = "hud";
   } catch (e) {}
 
   applyTheme(current);
@@ -64,6 +66,35 @@ function initStickyHeader() {
 
   update(); // run once on page load
   window.addEventListener("scroll", update, { passive: true });
+}
+
+/* --------------------------------------------------------------------------
+   2b. NAV SCROLL-SPY: highlight the tab for the section you're viewing
+   Reuses IntersectionObserver. The CSS class .is-active does the styling.
+   -------------------------------------------------------------------------- */
+function initScrollSpy() {
+  const links = document.querySelectorAll(".nav__list a");
+  const sections = [];
+  links.forEach((link) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target) sections.push({ link, target });
+  });
+  if (!sections.length || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        sections.forEach(({ link, target }) =>
+          link.classList.toggle("is-active", target === entry.target)
+        );
+      });
+    },
+    // The thin band in the middle of the screen counts as "current"
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+
+  sections.forEach(({ target }) => observer.observe(target));
 }
 
 /* --------------------------------------------------------------------------
@@ -148,6 +179,7 @@ function initContactForm() {
 document.addEventListener("DOMContentLoaded", () => {
   initThemeSwitcher();
   initStickyHeader();
+  initScrollSpy();
   initMobileMenu();
   initRevealOnScroll();
   initYear();

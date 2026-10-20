@@ -8,36 +8,64 @@
    :root = the <html> element, so variables defined here are available to
    every element on the page ("root scope").
 
+   LOOK: dark "HUD / cockpit" style - near-black panels, angled corners,
+   thin glowing outlines, and three accent colors (teal, amber, violet).
+
    TO RETHEME: edit the values below, or add a new [data-theme="..."] block
-   at the bottom. The theme button in the header cycles through the themes
+   at the bottom. The palette button in the header cycles through the themes
    listed in js/main.js (THEMES array).
    ========================================================================== */
 
 :root {
-  /* ---------- Colors (default "light" theme) ---------- */
-  --color-bg: #fdf8f3;            /* page background */
-  --color-surface: #ffffff;       /* cards, panels */
-  --color-text: #2b2a33;          /* main text */
-  --color-text-muted: #6b6978;    /* secondary text */
-  --color-accent: #ff6b6b;        /* buttons, links, highlights */
-  --color-accent-2: #4ecdc4;      /* second highlight color */
-  --color-border: #e8e0d8;        /* thin lines */
+  /* ---------- Colors (default "hud" theme) ---------- */
+  --color-bg: #05070a;                    /* page background (near black) */
+  --color-surface: rgba(0, 0, 0, 0.78);   /* translucent panels so the backdrop shows through */
+  --color-surface-solid: #0a0d11;         /* opaque version (header, form fields) */
+  --color-text: #e9eef2;                  /* main text */
+  --color-text-muted: #9aa7b2;            /* secondary text */
+  --color-border: rgba(255, 255, 255, 0.14);
 
-  /* A gradient built from the accent colors (used in the hero + buttons).
-     Gradients are "background-image" values, so we store the whole thing. */
-  --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  --color-accent: #37e0c8;                /* teal: main highlight, active states */
+  --color-accent-2: #e8b130;              /* amber: primary action color */
+  --color-accent-3: #8a93ff;              /* violet: social / chat actions */
+  --color-ok: #6fcf7f;                    /* green: "online" numbers */
+
+  /* Header / footer / mobile-menu backgrounds, and the soft shadow behind big text */
+  --header-bg: #000;
+  --header-bg-top: rgba(0, 0, 0, 0.55);   /* header when scrolled to the very top */
+  --text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+
+  /* Glow = a soft colored shadow. color-mix() blends a color with transparency. */
+  --glow: 0 0 18px color-mix(in srgb, var(--color-accent) 35%, transparent);
+
+  /* ---------- Page backdrop ----------
+     EDIT ME: to use your own photo as the background, put it in an images/
+     folder and set:   --bg-image: url("../images/background.jpg");
+     (the path is relative to THIS css file). A dark overlay is added on top
+     automatically so text stays readable. */
+  --bg-image: none;
+  --bg-overlay: linear-gradient(rgba(5, 7, 10, 0.55), rgba(5, 7, 10, 0.88));
+
+  /* Built-in "hazy skyline" atmosphere made only from gradients (no image file) */
+  --bg-atmosphere:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(110, 125, 140, 0.40), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 15% 100%, rgba(255, 90, 40, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 28% at 88% 92%, rgba(255, 90, 40, 0.10), transparent 70%),
+    linear-gradient(#10161d, #05070a 70%);
 
   /* ---------- Typography ----------
-     rem units are relative to the root font size (16px by default), so the
-     whole scale grows if a visitor increases their browser font size. */
-  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: "Poppins", system-ui, sans-serif;
+     Orbitron = wide sci-fi display font for headings.
+     Monda    = readable body font. Both load from Google Fonts in index.html.
+     rem units are relative to the root font size (16px by default). */
+  --font-body: "Monda", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Orbitron", "Monda", system-ui, sans-serif;
   --fs-base: 1rem;
-  --fs-small: 0.875rem;
-  --fs-h3: 1.35rem;
-  --fs-h2: clamp(1.75rem, 4vw, 2.5rem);   /* clamp(min, preferred, max) = fluid size */
-  --fs-h1: clamp(2.25rem, 8vw, 4.5rem);   /* vw = % of viewport width */
+  --fs-small: 0.8rem;
+  --fs-h3: 1.1rem;
+  --fs-h2: clamp(1.35rem, 3.2vw, 1.9rem);   /* clamp(min, preferred, max) = fluid size */
+  --fs-h1: clamp(1.6rem, 5vw, 3rem);        /* vw = % of viewport width */
   --line-height: 1.7;
+  --letter-wide: 0.08em;                    /* spacing used on uppercase labels */
 
   /* ---------- Spacing scale (use these instead of random numbers) ---------- */
   --space-xs: 0.25rem;
@@ -46,56 +74,73 @@
   --space-lg: 2rem;
   --space-xl: 4rem;
 
-  /* ---------- Shape & depth ---------- */
-  --radius: 14px;
-  --radius-pill: 999px;
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);   /* box-shadow: x y blur color */
+  /* ---------- Shape & depth ----------
+     --slant controls how angled the parallelogram buttons/panels are.
+     --cut   controls the chopped corners on cards. Set both to 0px for a
+     flat, boxy look. */
+  --slant: 18px;
+  --cut: 18px;
+  --radius: 2px;                          /* nearly square corners */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
 
   /* ---------- Layout ---------- */
-  --container-width: 1100px;   /* max width of page content */
+  --container-width: 960px;               /* max width of page content */
   --header-height: 4rem;
 
   /* ---------- Motion ---------- */
-  --transition: 0.3s ease;     /* reused for every hover effect */
+  --transition: 0.25s ease;               /* reused for every hover effect */
 }
 
 /* ==========================================================================
    ALTERNATE THEMES
    --------------------------------------------------------------------------
-   The <html> tag gets a data-theme="dark" attribute (JS does this).
+   The <html> tag gets a data-theme="..." attribute (JS does this).
    These blocks only override the variables that change; everything else is
-   inherited from :root above.
+   inherited from :root above. "hud" is the default, so it needs no block.
    ========================================================================== */
 
-[data-theme="dark"] {
-  --color-bg: #14131a;
-  --color-surface: #1e1d27;
-  --color-text: #f1eff7;
-  --color-text-muted: #a5a2b5;
-  --color-accent: #b79cff;
-  --color-accent-2: #5ee7df;
-  --color-border: #34324280;
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
+/* Amber alert: warm, orange-forward */
+[data-theme="amber"] {
+  --color-accent: #ffb030;
+  --color-accent-2: #ff6a3d;
+  --color-accent-3: #ffd27a;
+  --bg-atmosphere:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(150, 110, 70, 0.40), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 20% 100%, rgba(255, 90, 40, 0.20), transparent 70%),
+    linear-gradient(#181008, #070503 70%);
 }
 
-[data-theme="ocean"] {
-  --color-bg: #eef7fb;
-  --color-surface: #ffffff;
-  --color-text: #12303f;
-  --color-text-muted: #51707f;
-  --color-accent: #0077b6;
-  --color-accent-2: #00b4d8;
-  --color-border: #cfe5ee;
+/* Violet: purple night */
+[data-theme="violet"] {
+  --color-accent: #a78bfa;
+  --color-accent-2: #f472b6;
+  --color-accent-3: #67e8f9;
+  --bg-atmosphere:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(110, 90, 170, 0.45), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 85% 100%, rgba(244, 114, 182, 0.14), transparent 70%),
+    linear-gradient(#120d1f, #06040c 70%);
 }
 
-[data-theme="sunset"] {
-  --color-bg: #fff3e6;
-  --color-surface: #fffaf4;
-  --color-text: #3b1f2b;
-  --color-text-muted: #7d5a67;
-  --color-accent: #e63946;
-  --color-accent-2: #f4a261;
-  --color-border: #f1d9c3;
+/* Daylight: the one LIGHT theme. Panels become white-ish. */
+[data-theme="daylight"] {
+  --color-bg: #e9eef2;
+  --color-surface: rgba(255, 255, 255, 0.85);
+  --color-surface-solid: #ffffff;
+  --color-text: #12202b;
+  --color-text-muted: #51606c;
+  --color-border: rgba(0, 0, 0, 0.18);
+  --color-accent: #007f73;
+  --color-accent-2: #b97a00;
+  --color-accent-3: #4a55d8;
+  --color-ok: #1e7a34;
+  --header-bg: #ffffff;
+  --header-bg-top: rgba(255, 255, 255, 0.7);
+  --text-shadow: none;
+  --bg-overlay: linear-gradient(rgba(233, 238, 242, 0.5), rgba(233, 238, 242, 0.85));
+  --bg-atmosphere:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(150, 175, 195, 0.6), transparent 70%),
+    linear-gradient(#f4f7f9, #dfe6eb 70%);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.2);
 }

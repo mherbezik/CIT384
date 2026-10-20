@@ -1,104 +1,182 @@
 /* ==========================================================================
    components.css  —  REUSABLE PIECES
    --------------------------------------------------------------------------
-   Buttons, cards, tags, gallery tiles, progress bars, forms, etc.
+   Angled panels, buttons, cards, tags, gallery tiles, progress bars, forms.
    Each one is a BEM "block" you can reuse anywhere in the HTML.
+
+   THE SIGNATURE SHAPE: clip-path
+   clip-path: polygon(...) cuts an element into any shape by listing corner
+   points (x y). We use it for the slanted parallelograms and chopped
+   corners. Note: clip-path also clips borders and shadows, so outlines are
+   faked with a background layer + an inset ::before layer (see .btn).
    ========================================================================== */
 
-/* ---------- Buttons ---------- */
-.btn {
-  display: inline-block;               /* inline-block = sits in a line but accepts width/padding */
-  padding: 0.75em 1.75em;              /* em = relative to this element's font size */
-  border: 2px solid transparent;
-  border-radius: var(--radius-pill);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  background: var(--gradient-accent);
-  color: #fff;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition);
+/* ---------- Angled panel (the black slanted boxes) ----------
+   polygon points go clockwise from top-left:
+   (slant,0) → (100%,0) → (100% - slant,100%) → (0,100%) */
+.panel {
+  padding: var(--space-md) calc(var(--slant) + var(--space-md));
+  background: var(--color-surface);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  min-width: min(100%, 360px);          /* min() picks the smaller value */
+  text-align: left;
+}
 
-  &:hover {
-    transform: translateY(-3px);       /* lift up slightly */
-    box-shadow: var(--shadow-md);
-    color: #fff;
-    text-decoration: none;
-  }
-  &:active { transform: translateY(0); }
+/* Panel label with a colored line trailing off to the right:
+   ::after is a pseudo-element; flex: 1 makes it fill the leftover space. */
+.panel__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--color-text);
 
-  /* Modifier: outlined button for secondary actions */
-  &.btn--outline {
-    background: transparent;
-    color: inherit;
-    border-color: currentColor;
-    box-shadow: none;
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--btn-color, var(--color-accent));
+    margin-top: 0.5em;
   }
 }
 
-/* Round icon-only button (theme toggle, hamburger) */
+/* ---------- Buttons ----------
+   Outline trick for a clipped shape: the button's own background IS the
+   outline color; ::before sits 1px inside it with the same shape and a dark
+   fill. Set a color per button with the --btn-color variable. */
+.btn {
+  --btn-color: var(--color-accent-2);   /* default: amber */
+  position: relative;
+  display: block;                       /* fills its panel; use .btn--inline to shrink */
+  padding: 0.7em 1.75em;
+  border: none;
+  font: inherit;
+  font-style: italic;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  color: var(--btn-color);
+  background: var(--btn-color);         /* becomes the visible outline */
+  clip-path: polygon(calc(var(--slant) * 0.6) 0, 100% 0, calc(100% - var(--slant) * 0.6) 100%, 0 100%);
+  transition: color var(--transition), letter-spacing var(--transition);
+
+  /* Dark fill, inset by 1px so only a thin outline of --btn-color shows */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: var(--color-surface-solid);
+    clip-path: polygon(calc(var(--slant) * 0.6) 0, 100% 0, calc(100% - var(--slant) * 0.6) 100%, 0 100%);
+    transition: background-color var(--transition);
+  }
+
+  /* z-index: -1 needs this so the ::before doesn't fall behind the page */
+  isolation: isolate;
+
+  &:hover {
+    color: #fff;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 10px var(--btn-color);
+  }
+  &:hover::before { background: color-mix(in srgb, var(--btn-color) 28%, var(--color-surface-solid)); }
+  &:active { transform: translateY(1px); }
+
+  /* Color modifiers: add one next to class="btn" */
+  &.btn--teal   { --btn-color: var(--color-accent); }
+  &.btn--violet { --btn-color: var(--color-accent-3); }
+  &.btn--inline { display: inline-block; }
+}
+
+/* Square icon button (theme toggle, hamburger, social links) */
 .icon-btn {
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: var(--color-surface);
+  border-radius: var(--radius);
+  background: transparent;
   color: var(--color-text);
-  font-size: 1.1rem;
+  font-size: 1rem;
   cursor: pointer;
   align-items: center;
   justify-content: center;
   display: inline-flex;
-  transition: transform var(--transition), color var(--transition);
+  transition: color var(--transition), border-color var(--transition), box-shadow var(--transition);
 
-  &:hover { transform: rotate(15deg) scale(1.1); color: var(--color-accent); }
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: var(--glow);
+    text-shadow: none;
+  }
 }
 
 /* ---------- Hero content ---------- */
 .hero__eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.3em;
   font-size: var(--fs-small);
-  opacity: 0.9;
+  color: var(--color-accent);
 }
-.hero__title { margin-block: var(--space-md); }
+.hero__title {
+  margin-block: var(--space-sm);
+  font-weight: 800;
+  text-shadow: var(--text-shadow);
+}
 .hero__text {
-  max-width: 40ch;
-  margin: 0 auto var(--space-lg);
-  font-size: 1.15rem;
+  max-width: 48ch;
+  margin-inline: auto;
+  color: var(--color-text-muted);
 }
-.hero__buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;                       /* items wrap to next line if no room */
+
+/* ---------- Status tab (the trapezoid readout) ----------
+   Bottom corners are wider than the top → tab shape.
+   EDIT the numbers/labels in index.html. */
+.status {
+  --color-ok: #6fcf7f;                   /* stays bright: this tab is always black */
+  display: inline-flex;
+  align-items: center;
   gap: var(--space-md);
+  padding: 0.6em 2.5em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #000;
+  clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%);
+  box-shadow: 0 -2px 0 var(--color-accent);   /* ignored by clip-path, kept for flat themes */
+  border-top: 2px solid var(--color-accent);
+
+  & .status__label { color: var(--color-text-muted); }
+  & .status__value { color: var(--color-ok); }
+  & .status__value b { color: #fff; }
+  & .status__sep { width: 1px; height: 1.2em; background: var(--color-border); }
+
+  /* Little pulsing dot (keyframe "pulse" lives in animations.css) */
+  & .status__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-ok);
+    animation: pulse 2s ease-in-out infinite;
+  }
 }
 
-/* Decorative floating circles (pure CSS shapes + keyframe animation) */
-.hero__shape {
-  position: absolute;                    /* positioned relative to .hero */
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  animation: float 8s ease-in-out infinite;   /* see animations.css */
-  pointer-events: none;
-
-  &.hero__shape--1 { width: 18vw; height: 18vw; top: 12%; left: 6%; }
-  &.hero__shape--2 { width: 10vw; height: 10vw; bottom: 14%; right: 10%; animation-delay: -3s; }
-  &.hero__shape--3 { width: 6vw;  height: 6vw;  top: 25%; right: 22%; animation-delay: -5s; }
-}
-
-/* ---------- About: avatar (inline SVG / image in a circle) ---------- */
+/* ---------- About: avatar (cut-corner frame) ----------
+   Six points make a rectangle with two opposite corners chopped off. */
 .avatar {
-  width: min(100%, 320px);               /* min() picks the smaller value */
+  width: min(100%, 300px);
   aspect-ratio: 1;                       /* keeps it perfectly square */
   margin-inline: auto;
-  border-radius: 50%;
-  border: 6px solid var(--color-surface);
-  box-shadow: var(--shadow-md);
-  background: var(--gradient-accent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 30%, #000), #000);
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 36px 100%, 0 calc(100% - 36px));
   display: grid;
   place-items: center;                   /* grid shortcut: center both ways */
-  color: #fff;
   font-size: 5rem;
   overflow: hidden;
 
@@ -113,12 +191,16 @@
   margin-top: var(--space-md);
 }
 .tag {
-  padding: 0.25em 0.9em;
-  border-radius: var(--radius-pill);
+  padding: 0.3em 0.9em;
   font-size: var(--fs-small);
-  background: var(--color-bg);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
   color: var(--color-text-muted);
+
+  & i { color: var(--color-accent); margin-right: 0.3em; }
 }
 
 /* ==========================================================================
@@ -141,28 +223,26 @@
   gap: var(--space-md);
   padding: var(--space-lg);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition);
+  border-left: 3px solid var(--color-accent);
+  /* One chopped corner (top-right) */
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  transition: background-color var(--transition), transform var(--transition), border-color var(--transition);
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+    border-left-color: var(--color-accent-2);
+    background: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
   }
 
   & .card__icon {
-    font-size: 2rem;
-    background: var(--gradient-accent);
-    /* Gradient text trick: clip the background to the text shape */
-    -webkit-background-clip: text;       /* vendor prefix for older browsers */
-    background-clip: text;
-    color: transparent;
+    font-size: 1.8rem;
+    color: var(--color-accent);
+    filter: drop-shadow(0 0 8px var(--color-accent));
   }
 
   /* cqw = container query width: 1cqw = 1% of the .card-wrap width.
      So the title scales with its container, not the viewport. */
-  & .card__title { font-size: clamp(1.1rem, 6cqw, 1.6rem); }
+  & .card__title { font-size: clamp(0.95rem, 5cqw, 1.2rem); margin-bottom: var(--space-xs); }
 
   & .card__text { color: var(--color-text-muted); }
 }
@@ -176,27 +256,26 @@
 }
 
 /* ---------- Gallery tiles ----------
-   Each tile is a colored gradient placeholder. Swap in a real <img>
-   (see the comment in index.html). The CSS filter grayscale + blur are
-   removed on hover. */
+   Each tile is a dark gradient placeholder. Swap in a real <img> (see the
+   comment in index.html). The CSS filter dims/desaturates tiles until hover. */
 .tile {
   position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--tile-from, #ff9a9e), var(--tile-to, #fad0c4));
+  background: linear-gradient(135deg, var(--tile-from, #1d3b4a), var(--tile-to, #0a1218));
   display: grid;
   place-items: end start;
   padding: var(--space-md);
-  color: #fff;
   margin: 0;                              /* <figure> has default margin */
-  filter: grayscale(60%);                 /* CSS filter */
+  border: 1px solid var(--color-border);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  overflow: hidden;
+  filter: grayscale(70%) brightness(0.8);   /* CSS filter */
   transition: filter var(--transition), transform var(--transition);
 
-  &:hover { filter: grayscale(0); transform: scale(1.03); }
+  &:hover { filter: grayscale(0) brightness(1.05); transform: scale(1.02); }
 
   & img {
     position: absolute;
-    inset: 0;                             /* shorthand for top/right/bottom/left: 0 */
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -204,12 +283,16 @@
 
   & .tile__caption {
     position: relative;                   /* sits above the image */
-    font-weight: 600;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: var(--letter-wide);
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 1px 6px #000;
   }
 }
 
-/* ---------- Progress & meter (native HTML elements) ---------- */
+/* ---------- Progress bars (native HTML element) ---------- */
 .skill {
   display: grid;
   gap: var(--space-xs);
@@ -218,44 +301,44 @@
   & label {
     display: flex;
     justify-content: space-between;
-    font-weight: 500;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: var(--letter-wide);
+    text-transform: uppercase;
   }
 
   & progress {
     width: 100%;
-    height: 0.85rem;
+    height: 0.5rem;
     appearance: none;                      /* remove default browser look */
     border: none;
-    border-radius: var(--radius-pill);
-    overflow: hidden;
-    background: var(--color-border);
+    background: rgba(255, 255, 255, 0.1);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   }
   /* Pseudo-elements style the inside parts (browser-specific names) */
-  & progress::-webkit-progress-bar   { background: var(--color-border); }
-  & progress::-webkit-progress-value { background: var(--gradient-accent); }
-  & progress::-moz-progress-bar      { background: var(--gradient-accent); }
+  & progress::-webkit-progress-bar   { background: rgba(255, 255, 255, 0.1); }
+  & progress::-webkit-progress-value { background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2)); }
+  & progress::-moz-progress-bar      { background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2)); }
 }
 
 /* ---------- details / summary (accordion with zero JavaScript) ---------- */
 .accordion {
-  max-width: 700px;
-  margin-inline: auto;
   display: grid;
   gap: var(--space-sm);
 
   & details {
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: var(--space-md);
+    border-left: 3px solid var(--color-border);
+    padding: var(--space-md) var(--space-lg);
+    transition: border-color var(--transition);
 
-    &[open] { box-shadow: var(--shadow-sm); }
+    &[open] { border-left-color: var(--color-accent); }
   }
 
   & summary {
     cursor: pointer;
-    font-weight: 600;
-    list-style-position: outside;
+    font-weight: 700;
+    letter-spacing: 0.03em;
     &:hover { color: var(--color-accent); }
   }
 
@@ -265,15 +348,14 @@
 /* ---------- Popover (native, no JS) ---------- */
 .popover {
   padding: var(--space-md) var(--space-lg);
-  border: none;
-  border-radius: var(--radius);
-  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  background: #000;
   color: var(--color-text);
-  box-shadow: var(--shadow-md);
-  max-width: 28ch;
+  box-shadow: var(--glow), var(--shadow-md);
+  max-width: 30ch;
 
   /* The ::backdrop pseudo-element is the dim layer behind a popover/dialog */
-  &::backdrop { background: rgba(0, 0, 0, 0.3); }
+  &::backdrop { background: rgba(0, 0, 0, 0.55); }
 }
 
 /* ---------- Table ("Currently into..." list) ---------- */
@@ -281,33 +363,42 @@
 
 .table {
   width: 100%;
-  max-width: 700px;
-  margin-inline: auto;
   border-collapse: collapse;
   background: var(--color-surface);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
 
+  & caption { text-align: left; }
   & th, & td { padding: var(--space-md); text-align: left; }
-  & thead { background: var(--gradient-accent); color: #fff; }
+  & thead {
+    font-size: var(--fs-small);
+    letter-spacing: var(--letter-wide);
+    text-transform: uppercase;
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-accent);
+  }
   /* :nth-child(even) = every second row → zebra striping */
-  & tbody tr:nth-child(even) { background: var(--color-bg); }
-  & tbody tr:hover { background: var(--color-border); }
+  & tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.04); }
+  & tbody tr { transition: background-color var(--transition); }
+  & tbody tr:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+  & td i { color: var(--color-accent); margin-right: 0.4em; }
 }
 
 /* ---------- Form ---------- */
 .form {
   display: grid;
   gap: var(--space-md);
-  padding: var(--space-lg);
+  padding: var(--space-lg) calc(var(--space-lg) + 6px);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  border-left: 3px solid var(--color-accent-3);
 
   & .form__group { display: grid; gap: var(--space-xs); }
-  & label { font-weight: 500; }
+  & label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: var(--letter-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
 
   & input[type="text"],
   & input[type="email"],
@@ -317,16 +408,16 @@
     padding: 0.7em 1em;
     font: inherit;
     color: var(--color-text);
-    background: var(--color-bg);
+    background: var(--color-surface-solid);
     border: 1px solid var(--color-border);
-    border-radius: 10px;
+    border-radius: var(--radius);
     transition: border-color var(--transition), box-shadow var(--transition);
 
     /* :focus = when the field is selected */
     &:focus {
       outline: none;
       border-color: var(--color-accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+      box-shadow: var(--glow);
     }
   }
 
@@ -336,11 +427,16 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-md);
+
+    & label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--color-text); }
   }
 
+  /* accent-color recolors native radios, checkboxes, and sliders */
+  & input[type="radio"],
+  & input[type="checkbox"],
   & input[type="range"],
   & input[type="color"] { accent-color: var(--color-accent); }
 
-  & fieldset { border: 1px solid var(--color-border); border-radius: 10px; padding: var(--space-md); }
-  & legend  { padding-inline: var(--space-sm); font-weight: 500; }
+  & fieldset { border: 1px solid var(--color-border); padding: var(--space-md); }
+  & legend  { padding-inline: var(--space-sm); font-size: 0.8rem; letter-spacing: var(--letter-wide); text-transform: uppercase; color: var(--color-text-muted); }
 }

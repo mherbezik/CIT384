@@ -8,8 +8,7 @@
 /* ---------- Universal selector + reset ----------
    "*" matches every element. We remove the browser's default margins/padding
    and set box-sizing to border-box so that width INCLUDES padding + border.
-   (Box model: content + padding + border + margin. border-box makes sizing
-   far easier to predict.) */
+   (Box model: content + padding + border + margin.) */
 *,
 *::before,
 *::after {
@@ -18,31 +17,55 @@
   box-sizing: border-box;
 }
 
-/* ---------- Smooth scrolling ----------
-   One line makes in-page links (#about, #contact...) glide instead of jump. */
+/* ---------- Smooth scrolling ---------- */
 html {
   scroll-behavior: smooth;
-  /* Offset so sticky header doesn't cover section titles after a jump.
-     calc() does math with mixed units. */
+  /* calc() does math with mixed units: keeps the sticky header from
+     covering section titles after a jump link. */
   scroll-padding-top: calc(var(--header-height) + var(--space-md));
 }
 
-/* ---------- Body ---------- */
+/* ---------- Body + backdrop ----------
+   Backgrounds can be STACKED: the first layer sits on top. Order here:
+   dark overlay → your optional photo → built-in gradient atmosphere.
+   background-attachment: fixed keeps the backdrop still while content scrolls. */
 body {
   font-family: var(--font-body);
   font-size: var(--fs-base);
   line-height: var(--line-height);
   color: var(--color-text);
   background-color: var(--color-bg);
+  background-image: var(--bg-overlay), var(--bg-image), var(--bg-atmosphere);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   min-height: 100vh;               /* vh = 1% of viewport height */
-  /* Smoothly fade colors when switching themes */
-  transition: background-color var(--transition), color var(--transition);
+  transition: color var(--transition);
 }
 
-/* ---------- Headings ---------- */
+/* Subtle dotted "screen" texture over the entire page.
+   ::before creates a decorative pseudo-element with no HTML needed.
+   pointer-events: none lets clicks pass straight through it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;                         /* shorthand: top/right/bottom/left = 0 */
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.6;
+}
+
+/* Keep real content above that texture */
+header, main, footer { position: relative; z-index: 1; }
+
+/* ---------- Headings: wide uppercase display font ---------- */
 h1, h2, h3 {
   font-family: var(--font-heading);
   line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
@@ -57,33 +80,43 @@ img, svg {
 ul { list-style: none; }
 
 /* ---------- Links (all four states) ----------
-   Pseudo-classes target a link's state: :hover (mouse over), :focus-visible
-   (keyboard focus), :active (being clicked), :visited (already seen). */
+   :hover (mouse over), :focus-visible (keyboard focus), :active (being
+   clicked), :visited (already seen). */
 a {
   color: var(--color-accent);
   text-decoration: none;
-  transition: color var(--transition);
+  transition: color var(--transition), text-shadow var(--transition);
 }
-a:hover { color: var(--color-accent-2); text-decoration: underline; }
+a:hover { color: var(--color-text); text-shadow: 0 0 10px var(--color-accent); }
 a:active { opacity: 0.8; }
 a:visited { color: var(--color-accent); }
 
 /* Visible keyboard focus = better accessibility */
 :focus-visible {
-  outline: 3px solid var(--color-accent-2);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
 /* Inline emphasis tags from the HTML lessons */
+strong { color: #fff; }
+[data-theme="daylight"] strong { color: inherit; }
 mark {
-  background: var(--gradient-accent);
-  color: #fff;
-  padding: 0 0.3em;
-  border-radius: 4px;
+  background: transparent;
+  color: var(--color-accent-2);
+  border-bottom: 1px solid var(--color-accent-2);
 }
 
-/* ---------- Utility: screen-reader-only text ----------
-   Hidden visually but still read by screen readers. */
+/* Text selection color */
+::selection { background: var(--color-accent); color: #000; }
+
+/* ---------- Custom scrollbar (Chrome/Edge/Safari + Firefox) ---------- */
+html { scrollbar-color: var(--color-accent) var(--color-bg); }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border: 2px solid var(--color-bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+/* ---------- Utility: screen-reader-only text ---------- */
 .sr-only {
   position: absolute;
   width: 1px;

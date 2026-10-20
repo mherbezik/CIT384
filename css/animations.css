@@ -8,25 +8,45 @@
       the "animation" property.
    ========================================================================== */
 
-/* ---------- Keyframes: floating shapes in the hero ----------
-   0% / 50% / 100% describe the element at that point in the animation. */
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%      { transform: translateY(-30px) rotate(10deg); }
-}
-
-/* ---------- Keyframes: fade + slide up on page load ---------- */
+/* ---------- Keyframes: fade + slide up on page load ----------
+   from/to describe the start and end of the animation. */
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Hero text animates in on load; animation-delay staggers each piece */
+/* Hero pieces animate in on load; the delay (2nd time value) staggers them.
+   "both" = apply the first keyframe before start and keep the last after. */
 .hero__eyebrow { animation: fade-up 0.8s ease both; }
 .hero__title   { animation: fade-up 0.8s 0.15s ease both; }
 .hero__text    { animation: fade-up 0.8s 0.3s ease both; }
-.hero__buttons { animation: fade-up 0.8s 0.45s ease both; }
-/* "both" = apply the first keyframe before start and keep the last after */
+.hero .panel-row:nth-of-type(1) { animation: fade-up 0.8s 0.45s ease both; }
+.hero .panel-row:nth-of-type(2) { animation: fade-up 0.8s 0.6s ease both; }
+.hero .status  { animation: fade-up 0.8s 0.75s ease both; }
+
+/* ---------- Keyframes: pulsing "online" dot ----------
+   Percent steps (0% / 50% / 100%) let you describe more than two states. */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 70%, transparent); }
+  50%      { box-shadow: 0 0 0 7px transparent; }
+}
+
+/* ---------- Keyframes: slow scanline sweeping down the hero ----------
+   A thin glowing line travels from top to bottom forever. */
+@keyframes scan {
+  from { transform: translateY(-10vh); }
+  to   { transform: translateY(110vh); }
+}
+.scanline {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  opacity: 0.18;
+  animation: scan 9s linear infinite;
+}
 
 /* ---------- Scroll reveal ----------
    Add class="reveal" to anything in the HTML. It starts invisible; main.js
@@ -51,5 +71,6 @@
 .cursor {
   display: inline-block;
   margin-left: 2px;
+  color: var(--color-accent);
   animation: blink 1s steps(1) infinite;   /* steps() = jumpy, not smooth */
 }

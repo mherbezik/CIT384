@@ -34,11 +34,11 @@
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>"
     />
 
-    <!-- Google Fonts: the Poppins web font (weights 300-700) -->
+    <!-- Google Fonts: Monda (body text) + Orbitron (wide sci-fi headings) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Monda:wght@400..700&family=Orbitron:wght@500;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -62,17 +62,20 @@
   </head>
 
   <body>
+    <!-- Decorative glowing line that sweeps down the page (see animations.css) -->
+    <div class="scanline" aria-hidden="true"></div>
+
     <!-- ======================= HEADER + NAV ======================= -->
     <header class="header header--transparent">
       <div class="container header__inner">
         <!-- EDIT ME: your name or nickname -->
-        <a href="#home" class="header__logo">Your<span style="color: var(--color-accent)">Name</span></a>
+        <a href="#home" class="header__logo">YOUR<span style="color: var(--color-accent)">NAME</span></a>
 
-        <div class="header__actions">
-          <!-- nav = semantic element for main navigation links.
+        <!-- nav = semantic element for main navigation links.
                href="#about" jumps to the element with id="about". -->
           <nav class="nav" id="main-nav" aria-label="Main">
             <ul class="nav__list">
+              <li><a href="#home">Main</a></li>
               <li><a href="#about">About</a></li>
               <li><a href="#interests">Interests</a></li>
               <li><a href="#gallery">Gallery</a></li>
@@ -80,6 +83,9 @@
               <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
+
+          <div class="header__actions">
+          
 
           <!-- Theme button (logic in js/main.js) -->
           <button class="icon-btn" id="theme-toggle" type="button" aria-label="Change theme">
@@ -104,23 +110,46 @@
     <main>
       <!-- ======================= HERO ======================= -->
       <section class="hero" id="home">
-        <!-- Decorative shapes: aria-hidden hides them from screen readers -->
-        <span class="hero__shape hero__shape--1" aria-hidden="true"></span>
-        <span class="hero__shape hero__shape--2" aria-hidden="true"></span>
-        <span class="hero__shape hero__shape--3" aria-hidden="true"></span>
-
         <div class="container">
           <!-- EDIT ME: greeting, headline, one-line intro -->
-          <p class="hero__eyebrow">Hello, I'm</p>
-          <h1 class="hero__title">Your Name<span class="cursor" aria-hidden="true">|</span></h1>
+          <p class="hero__eyebrow">Hello, I'm Your Name</p>
+          <h1 class="hero__title">Welcome to my corner of the internet.<span class="cursor" aria-hidden="true">_</span></h1>
           <p class="hero__text">
-            Welcome to my little corner of the internet. I like making things,
-            learning new stuff, and sharing what I love.
+            A personal space for the things I'm into: hobbies, projects,
+            favorites, and whatever I'm currently obsessed with.
           </p>
-          <div class="hero__buttons">
-            <a href="#about" class="btn">Get to know me</a>
-            <a href="#contact" class="btn btn--outline">Say hi</a>
+        </div>
+
+        <!-- Angled panels. Each has a label + a button.
+             EDIT ME: change the label text, button text, and href="#..."
+             Button colors: btn (amber), btn btn--teal, btn btn--violet -->
+        <div class="container panel-row">
+          <div class="panel">
+            <p class="panel__label" style="--btn-color: var(--color-accent-2)">New here?</p>
+            <a href="#about" class="btn">Meet me</a>
           </div>
+          <div class="panel">
+            <p class="panel__label" style="--btn-color: var(--color-accent)">Looking for something?</p>
+            <a href="#gallery" class="btn btn--teal">See my gallery</a>
+          </div>
+        </div>
+
+        <div class="container panel-row">
+          <div class="panel">
+            <p class="panel__label" style="--btn-color: var(--color-accent-3)">Want to chat?</p>
+            <a href="#contact" class="btn btn--violet">Say hi</a>
+          </div>
+        </div>
+
+        <!-- Status tab. EDIT ME: make it say anything (hours of sleep? games owned?) -->
+        <div class="status" role="status">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__label">Status:</span>
+          <span class="status__value"><b>Online</b></span>
+          <span class="status__sep" aria-hidden="true"></span>
+          <span class="status__value"><b>5</b> Projects</span>
+          <span class="status__sep" aria-hidden="true"></span>
+          <span class="status__value"><b>12</b> Hobbies</span>
         </div>
       </section>
 
@@ -161,7 +190,7 @@
               <!-- Popover: opens a little box with ZERO JavaScript.
                    The button's popovertarget must match the box's id. -->
               <p style="margin-top: var(--space-md)">
-                <button class="btn btn--outline" popovertarget="fun-fact" type="button" style="color: var(--color-accent)">
+                <button class="btn btn--teal btn--inline" popovertarget="fun-fact" type="button">
                   Random fun fact
                 </button>
               </p>
@@ -229,10 +258,10 @@
           </div>
 
           <!-- Progress bars: <progress value="70" max="100"> -->
-          <h3 style="text-align: center; margin-block: var(--space-xl) var(--space-lg)" class="reveal">
+          <h3 style="margin-block: var(--space-xl) var(--space-md)" class="reveal">
             Things I'm Getting Better At
           </h3>
-          <div style="max-width: 600px; margin-inline: auto" class="reveal">
+          <div class="reveal">
             <!-- EDIT ME: change the label, the number shown, and value="" -->
             <div class="skill">
               <label for="skill-1"><span>Guitar</span><span>60%</span></label>
@@ -262,22 +291,22 @@
                  add this inside the figure, before the figcaption:
                    <img src="images/photo1.jpg" alt="Describe the photo" />
                  Add class tile--wide or tile--tall to make a tile bigger. -->
-            <figure class="tile tile--wide tile--tall" style="--tile-from: #ff9a9e; --tile-to: #fecfef">
+            <figure class="tile tile--wide tile--tall" style="--tile-from: #7a2f4a; --tile-to: #1a0a12">
               <figcaption class="tile__caption">Featured</figcaption>
             </figure>
-            <figure class="tile" style="--tile-from: #a1c4fd; --tile-to: #c2e9fb">
+            <figure class="tile" style="--tile-from: #1f4c7a; --tile-to: #08141f">
               <figcaption class="tile__caption">Sky</figcaption>
             </figure>
-            <figure class="tile" style="--tile-from: #84fab0; --tile-to: #8fd3f4">
+            <figure class="tile" style="--tile-from: #16604f; --tile-to: #06161a">
               <figcaption class="tile__caption">Trail</figcaption>
             </figure>
-            <figure class="tile tile--wide" style="--tile-from: #fbc2eb; --tile-to: #a6c1ee">
+            <figure class="tile tile--wide" style="--tile-from: #4b3a86; --tile-to: #0d0b1f">
               <figcaption class="tile__caption">Sunset</figcaption>
             </figure>
-            <figure class="tile" style="--tile-from: #f6d365; --tile-to: #fda085">
+            <figure class="tile" style="--tile-from: #7a4a12; --tile-to: #1a0d05">
               <figcaption class="tile__caption">Food</figcaption>
             </figure>
-            <figure class="tile tile--tall" style="--tile-from: #cfd9df; --tile-to: #e2ebf0">
+            <figure class="tile tile--tall" style="--tile-from: #3a4b57; --tile-to: #0b1014">
               <figcaption class="tile__caption">City</figcaption>
             </figure>
           </div>
@@ -324,7 +353,7 @@
           </div>
 
           <!-- details/summary = click-to-expand sections, no JS -->
-          <h3 style="text-align: center; margin-block: var(--space-xl) var(--space-lg)" class="reveal">
+          <h3 style="margin-block: var(--space-xl) var(--space-md)" class="reveal">
             Ask Me Anything
           </h3>
           <div class="accordion reveal">
@@ -409,7 +438,7 @@
                 <textarea id="message" name="message" rows="4" placeholder="What's up?"></textarea>
               </div>
 
-              <button class="btn" type="submit">Send</button>
+              <button class="btn btn--violet" type="submit">Send</button>
               <!-- aria-live: screen readers announce text that appears here -->
               <p id="form-message" aria-live="polite"></p>
             </form>
