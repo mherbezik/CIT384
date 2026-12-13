@@ -1,36 +1,26 @@
-# Personal Portfolio
+# Mher's portfolio
 
-A plain HTML/CSS/JS site. No build step, no frameworks.
+A personal website in plain HTML, CSS and a little JavaScript, with a tiny
+message server (`server/`) that saves "Say Hi" messages in a Render database.
 
-## Run it locally
-Open `index.html` in a browser, or use the VS Code **Live Server** extension for auto-refresh.
+## What's in the folder
 
-## Host on GitHub Pages
-1. Create a GitHub repo and push this folder (keep `index.html` at the top level).
-2. Repo **Settings → Pages → Deploy from a branch → `main` / root**.
-3. Your site appears at `https://<username>.github.io/<repo>/`.
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole page. Search it for `EDIT ME` to find the spots to change. |
+| `css/variables.css` | Colors, fonts, spacing, and the four themes. Change the look here. |
+| `css/base.css`, `layout.css`, `components.css`, `animations.css` | The rest of the styling, split by job. |
+| `js/main.js` | Page behavior: themes, menu, tabs, scroll effects, contact form. |
+| `js/config.js` | **Your settings.** Paste the message server's address into `API_URL`. |
+| `js/db.js` | Sends the form's message to the server. |
+| `images/posters/` | Put poster / cover images here. |
+| `server/` | The message server (Node.js) that Render runs. Not used by the website itself. |
+| `favicon*.png`, `favicon.ico`, `apple-touch-icon.png`, `site.webmanifest` | The tab icon. |
 
-## Folder map
-```
-index.html          ← all content (search for "EDIT ME")
-css/
-  variables.css     ← THEME: colors, fonts, spacing, angles, extra themes
-  base.css          ← reset + global defaults
-  layout.css        ← header, sections, grids, media queries
-  components.css    ← buttons, cards, forms, table, etc.
-  animations.css    ← keyframes + scroll reveal
-js/main.js          ← theme switcher, sticky header, menu, reveal
-images/             ← create this folder for your own photos
-```
+## Run it on your own computer (optional)
 
-## Easy customizations
-- **Change colors/fonts:** edit `css/variables.css`.
-- **Add a new theme:** copy a `[data-theme="..."]` block in `variables.css`, rename it, then add the name to the `THEMES` list in `js/main.js`. Included: `hud` (default), `amber`, `violet`, `daylight`.
-- **Use your own background photo:** put it in `images/` and set `--bg-image: url("../images/background.jpg");` in `variables.css`. A dark overlay keeps text readable.
-- **Change the angled look:** adjust `--slant` and `--cut` in `variables.css` (set both to `0px` for a flat, boxy look).
-- **Add/remove sections:** each `<section>` in `index.html` is independent. Delete one and remove its link from the nav.
-- **Add a card, tile, or table row:** copy an existing one and paste it beside it.
-- **Don't want a feature?** Delete its function call at the bottom of `main.js`.
+Double-click `index.html`. The contact form runs in demo mode until `API_URL` is filled in.
 
-## Techniques used (from the course outline)
-Semantic HTML5, meta tags, forms and input types, datalist, details/summary, popover, progress, tables, figure/figcaption, inline emphasis tags, Google Fonts, Font Awesome, CSS custom properties, box model and reset, flexbox, CSS grid, media queries, container queries and container units, rem/em/vh/vw units, calc(), gradients, box-shadow, filters, transitions, keyframes, smooth scroll, sticky nav with JS class toggling, native CSS nesting, BEM naming, Git/GitHub deployment.
+## Putting it online
+
+See the step-by-step guide that came with this project (GitHub web upload, then Render).

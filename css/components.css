@@ -1,7 +1,7 @@
 /* ==========================================================================
    components.css  —  REUSABLE PIECES
    --------------------------------------------------------------------------
-   Angled panels, buttons, cards, tags, gallery tiles, progress bars, forms.
+   Angled panels, buttons, avatar, tabs + poster shelves, cards, forms.
    Each one is a BEM "block" you can reuse anywhere in the HTML.
 
    THE SIGNATURE SHAPE: clip-path
@@ -167,7 +167,10 @@
 }
 
 /* ---------- About: avatar (cut-corner frame) ----------
-   Six points make a rectangle with two opposite corners chopped off. */
+   Six points make a rectangle with two opposite corners chopped off.
+   Here the avatar is a LINK (<a class="avatar avatar--link">) holding the
+   Instagram logo (an inline SVG) and the handle underneath. The SVG uses
+   stroke="currentColor", so setting `color` on the link recolors the logo. */
 .avatar {
   width: min(100%, 300px);
   aspect-ratio: 1;                       /* keeps it perfectly square */
@@ -177,30 +180,202 @@
   clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 36px 100%, 0 calc(100% - 36px));
   display: grid;
   place-items: center;                   /* grid shortcut: center both ways */
-  font-size: 5rem;
   overflow: hidden;
 
   & img { width: 100%; height: 100%; object-fit: cover; }
+
+  &.avatar--link {
+    grid-auto-flow: row;
+    align-content: center;
+    justify-items: center;
+    gap: var(--space-md);
+    color: var(--color-accent);          /* the logo's color */
+    transition: color var(--transition), background-color var(--transition), transform var(--transition);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-accent-2);
+      transform: translateY(-4px);
+    }
+  }
+
+  & .avatar__logo {
+    width: 45%;
+    height: auto;
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+
+  & .avatar__handle {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    letter-spacing: var(--letter-wide);
+    color: var(--color-text);
+  }
 }
 
-/* ---------- Tags / chips ---------- */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
-}
-.tag {
-  padding: 0.3em 0.9em;
+/* ---------- Chip (small label, e.g. "Soon" on a planning card) ---------- */
+.chip {
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+  padding: 0.15em 0.8em;
   font-size: var(--fs-small);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-accent-2);
   color: var(--color-text-muted);
+}
 
-  & i { color: var(--color-accent); margin-right: 0.3em; }
+/* ==========================================================================
+   INTEREST TABS + POSTER SHELVES
+   --------------------------------------------------------------------------
+   Progressive enhancement: with no JavaScript every shelf is visible. When
+   JS runs it adds class="js" to <html>, which reveals the tab buttons; the
+   script then hides all but one shelf using the HTML  hidden  attribute.
+   ========================================================================== */
+.tabs {
+  display: none;                         /* hidden until JS can make them work */
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.js .tabs { display: flex; }
+
+/* Tab button: same slanted outline trick as .btn, quieter until selected */
+.tabs__btn {
+  --tab-color: var(--color-accent);
+  position: relative;
+  isolation: isolate;
+  padding: 0.6em 1.6em;
+  border: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: var(--letter-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  background: var(--color-border);       /* shows as the thin outline */
+  clip-path: polygon(calc(var(--slant) * 0.6) 0, 100% 0, calc(100% - var(--slant) * 0.6) 100%, 0 100%);
+  transition: color var(--transition), background-color var(--transition);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: var(--color-surface-solid);
+    clip-path: polygon(calc(var(--slant) * 0.6) 0, 100% 0, calc(100% - var(--slant) * 0.6) 100%, 0 100%);
+    transition: background-color var(--transition);
+  }
+
+  & i { margin-right: 0.4em; }
+
+  &:hover { color: var(--color-text); }
+
+  /* aria-selected="true" is set by JS on the current tab; CSS styles it */
+  &[aria-selected="true"] {
+    color: var(--tab-color);
+    background: var(--tab-color);
+  }
+  &[aria-selected="true"]::before {
+    background: color-mix(in srgb, var(--tab-color) 18%, var(--color-surface-solid));
+  }
+}
+
+.shelf__title {
+  margin-bottom: var(--space-md);
+  font-size: var(--fs-h3);
+  color: var(--color-accent);
+  & i { margin-right: 0.4em; }
+}
+.shelf__heading {
+  margin: var(--space-lg) 0 var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  letter-spacing: var(--letter-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  & i { color: var(--color-accent-2); margin-right: 0.4em; }
+}
+
+/* The shelf row: a flex row that scrolls sideways.
+   scroll-snap makes each poster "click" into place as you swipe/scroll. */
+.shelf__row {
+  display: flex;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);       /* room for the scrollbar */
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;                 /* slim scrollbar (Firefox + Chrome) */
+  scrollbar-color: var(--color-accent) transparent;
+}
+/* Space between shelves when all of them are showing (no-JS fallback) */
+.shelf + .shelf { margin-top: var(--space-xl); }
+
+/* ---------- Poster ----------
+   --poster-ratio sets the shape (aspect-ratio: width / height). Modifier
+   classes change it: .poster--box (games) and .poster--square (albums). */
+.poster {
+  --poster-ratio: 2 / 3;                 /* movie-poster shape */
+  flex: 0 0 clamp(135px, 18vw, 165px);
+  scroll-snap-align: start;
+
+  &.poster--box    { --poster-ratio: 3 / 4; }
+  &.poster--square { --poster-ratio: 1; }
+}
+
+.poster__art {
+  position: relative;
+  margin: 0;                             /* <figure> has default margin */
+  aspect-ratio: var(--poster-ratio);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--poster-from, #1d3b4a), var(--poster-to, #0a1218));
+  border: 1px solid var(--color-border);
+  /* One chopped corner, like the cards */
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  transition: transform var(--transition), filter var(--transition);
+  filter: saturate(0.75) brightness(0.85);
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-6px) scale(1.03);
+    filter: saturate(1.1) brightness(1.05);
+  }
+
+  /* Real poster image: sits on top of the gradient + icon and fills the box */
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Faint icon shown on placeholder posters (hidden behind a real image) */
+.poster__icon {
+  font-size: 2.2rem;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Title strip at the bottom: dark gradient so text stays readable on any image */
+.poster__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  padding: var(--space-xl) var(--space-sm) var(--space-sm);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  color: #fff;
+  line-height: 1.3;
+
+  & strong { font-size: 0.85rem; }
+  & small  { font-size: 0.72rem; color: rgba(255, 255, 255, 0.7); }
 }
 
 /* ==========================================================================
@@ -253,133 +428,6 @@
     flex-direction: row;
     align-items: center;
   }
-}
-
-/* ---------- Gallery tiles ----------
-   Each tile is a dark gradient placeholder. Swap in a real <img> (see the
-   comment in index.html). The CSS filter dims/desaturates tiles until hover. */
-.tile {
-  position: relative;
-  background: linear-gradient(135deg, var(--tile-from, #1d3b4a), var(--tile-to, #0a1218));
-  display: grid;
-  place-items: end start;
-  padding: var(--space-md);
-  margin: 0;                              /* <figure> has default margin */
-  border: 1px solid var(--color-border);
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-  overflow: hidden;
-  filter: grayscale(70%) brightness(0.8);   /* CSS filter */
-  transition: filter var(--transition), transform var(--transition);
-
-  &:hover { filter: grayscale(0) brightness(1.05); transform: scale(1.02); }
-
-  & img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  & .tile__caption {
-    position: relative;                   /* sits above the image */
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: var(--letter-wide);
-    text-transform: uppercase;
-    color: #fff;
-    text-shadow: 0 1px 6px #000;
-  }
-}
-
-/* ---------- Progress bars (native HTML element) ---------- */
-.skill {
-  display: grid;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-md);
-
-  & label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: var(--letter-wide);
-    text-transform: uppercase;
-  }
-
-  & progress {
-    width: 100%;
-    height: 0.5rem;
-    appearance: none;                      /* remove default browser look */
-    border: none;
-    background: rgba(255, 255, 255, 0.1);
-    clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-  }
-  /* Pseudo-elements style the inside parts (browser-specific names) */
-  & progress::-webkit-progress-bar   { background: rgba(255, 255, 255, 0.1); }
-  & progress::-webkit-progress-value { background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2)); }
-  & progress::-moz-progress-bar      { background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2)); }
-}
-
-/* ---------- details / summary (accordion with zero JavaScript) ---------- */
-.accordion {
-  display: grid;
-  gap: var(--space-sm);
-
-  & details {
-    background: var(--color-surface);
-    border-left: 3px solid var(--color-border);
-    padding: var(--space-md) var(--space-lg);
-    transition: border-color var(--transition);
-
-    &[open] { border-left-color: var(--color-accent); }
-  }
-
-  & summary {
-    cursor: pointer;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    &:hover { color: var(--color-accent); }
-  }
-
-  & details p { margin-top: var(--space-sm); color: var(--color-text-muted); }
-}
-
-/* ---------- Popover (native, no JS) ---------- */
-.popover {
-  padding: var(--space-md) var(--space-lg);
-  border: 1px solid var(--color-accent);
-  background: #000;
-  color: var(--color-text);
-  box-shadow: var(--glow), var(--shadow-md);
-  max-width: 30ch;
-
-  /* The ::backdrop pseudo-element is the dim layer behind a popover/dialog */
-  &::backdrop { background: rgba(0, 0, 0, 0.55); }
-}
-
-/* ---------- Table ("Currently into..." list) ---------- */
-.table-wrap { overflow-x: auto; }          /* lets the table scroll on tiny screens */
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--color-surface);
-
-  & caption { text-align: left; }
-  & th, & td { padding: var(--space-md); text-align: left; }
-  & thead {
-    font-size: var(--fs-small);
-    letter-spacing: var(--letter-wide);
-    text-transform: uppercase;
-    color: var(--color-accent);
-    border-bottom: 1px solid var(--color-accent);
-  }
-  /* :nth-child(even) = every second row → zebra striping */
-  & tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.04); }
-  & tbody tr { transition: background-color var(--transition); }
-  & tbody tr:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
-  & td i { color: var(--color-accent); margin-right: 0.4em; }
 }
 
 /* ---------- Form ---------- */
@@ -439,4 +487,38 @@
 
   & fieldset { border: 1px solid var(--color-border); padding: var(--space-md); }
   & legend  { padding-inline: var(--space-sm); font-size: 0.8rem; letter-spacing: var(--letter-wide); text-transform: uppercase; color: var(--color-text-muted); }
+}
+
+/* ==========================================================================
+   FORM FEEDBACK (honeypot, status line, disabled button)
+   ========================================================================== */
+
+/* ---------- Honeypot field (anti-spam) ----------
+   Pushed far off-screen instead of display:none, because some spam bots skip
+   fields that are display:none. Real visitors (and screen readers, thanks to
+   aria-hidden in the HTML) never meet it. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- Status line under a form ----------
+   JS sets data-kind="ok" or "error"; CSS picks the color from that attribute
+   (an "attribute selector": [data-kind="ok"]). */
+.form__status {
+  min-height: 1.5em;            /* reserve space so the form doesn't jump */
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+
+  &[data-kind="ok"]    { color: var(--color-ok); }
+  &[data-kind="error"] { color: #ff6b6b; }
+}
+
+/* Disabled button while a request is in flight */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
 }

@@ -156,20 +156,149 @@ function initYear() {
 }
 
 /* --------------------------------------------------------------------------
-   6. CONTACT FORM (demo only)
-   There's no server, so we just show a friendly message. To make it real,
-   point the form's action="" at a form service (e.g. Formspree) and delete
-   this function.
+   6. INTEREST TABS (poster shelves)
+   The HTML has one tab BUTTON per shelf, and one shelf (role="tabpanel").
+   We show the selected shelf by removing the HTML  hidden  attribute from it
+   and adding  hidden  to the others. If this script fails to load, every
+   shelf just stays visible, so nothing is lost (progressive enhancement).
+   -------------------------------------------------------------------------- */
+function initInterestTabs() {
+  const tabs = Array.from(document.querySelectorAll(".tabs__btn"));
+  if (!tabs.length) return;
+
+  // Which tab button goes with which shelf? aria-controls holds the shelf's id.
+  function select(selectedTab) {
+    tabs.forEach((tab) => {
+      const isSelected = tab === selectedTab;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1; // only the current tab is in the Tab-key order
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !isSelected;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(tab));
+
+    // Keyboard: Left/Right arrows move between tabs (standard tab behavior)
+    tab.addEventListener("keydown", (event) => {
+      let next = null;
+      if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
+      if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
+      if (next) {
+        event.preventDefault();
+        select(next);
+        next.focus();
+      }
+    });
+  });
+
+  // Start on whichever tab the HTML marks aria-selected="true" (the first one)
+  select(tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0]);
+}
+
+/* --------------------------------------------------------------------------
+   7. FORM HELPERS
+   -------------------------------------------------------------------------- */
+
+// Show a message under a form. The data-kind attribute lets CSS color it
+// (see .form__status[data-kind="error"] in components.css).
+function setStatus(element, text, kind) {
+  element.textContent = text;
+  element.dataset.kind = kind || "";
+}
+
+// Anti-spam cooldown: remembers (in this browser only) when a visitor last
+// submitted, and returns how many seconds they still have to wait.
+// The length of the wait is COOLDOWN_SECONDS in js/config.js.
+function secondsUntilAllowed(storageKey) {
+  const waitMs = (Number((window.SITE_CONFIG || {}).COOLDOWN_SECONDS) || 0) * 1000;
+  try {
+    const last = Number(localStorage.getItem(storageKey)) || 0;
+    return Math.max(0, Math.ceil((last + waitMs - Date.now()) / 1000));
+  } catch (e) {
+    return 0; // storage blocked: skip the cooldown rather than break the form
+  }
+}
+function markSubmitted(storageKey) {
+  try {
+    localStorage.setItem(storageKey, String(Date.now()));
+  } catch (e) {}
+}
+
+/* --------------------------------------------------------------------------
+   8. CONTACT FORM
+   Sends the message to the server in /server (which saves it in the Render
+   database). Visitors can only SEND messages; only you can read them (at
+   your server's /admin page). Until js/config.js has your server's address,
+   this runs in demo mode and nothing is sent.
    -------------------------------------------------------------------------- */
 function initContactForm() {
   const form = document.querySelector("#contact-form");
-  const message = document.querySelector("#form-message");
-  if (!form || !message) return;
+  const status = document.querySelector("#form-message");
+  if (!form || !status) return;
 
-  form.addEventListener("submit", (event) => {
+  // Free Render servers go to sleep when nobody uses them. Pinging the server
+  // as soon as the page loads wakes it up while the visitor is still typing.
+  if (window.PortfolioDB) PortfolioDB.wake();
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault(); // stop the page from reloading
-    message.textContent = "Thanks! (This is a demo form - nothing was sent.)";
-    form.reset();
+    const button = form.querySelector("button[type='submit']");
+    const data = new FormData(form);
+
+    // Honeypot filled in = a bot. Pretend it worked, send nothing.
+    if (data.get("website")) {
+      setStatus(status, "Thanks! Your message was sent.", "ok");
+      form.reset();
+      return;
+    }
+
+    const wait = secondsUntilAllowed("contactLastPost");
+    if (wait > 0) {
+      setStatus(status, `Please wait ${wait}s before sending another message.`, "error");
+      return;
+    }
+
+    if (!window.PortfolioDB || !PortfolioDB.isConfigured()) {
+      setStatus(status, "Demo mode: the message server isn't connected yet, so nothing was sent.", "");
+      form.reset();
+      return;
+    }
+
+    button.disabled = true;
+    setStatus(status, "Sending...", "");
+
+    // If the free server was asleep, the first send can take up to a minute.
+    // After 6 seconds, tell the visitor so they don't think it's broken.
+    const slowTimer = setTimeout(() => {
+      setStatus(status, "Still sending... the server was asleep and is waking up (up to a minute).", "");
+    }, 6000);
+
+    try {
+      await PortfolioDB.sendMessage({
+        name: String(data.get("name")).trim(),
+        email: String(data.get("email")).trim(),
+        topic: String(data.get("topic") || "").trim() || null, // empty → null
+        mood: data.get("mood"),
+        reply_by: data.get("reply"),
+        message: String(data.get("message")).trim(),
+        website: "", // honeypot value (the server checks it too)
+      });
+      markSubmitted("contactLastPost");
+      setStatus(status, "Thanks! Your message was sent.", "ok");
+      form.reset();
+    } catch (error) {
+      if (error.status === 429) {
+        setStatus(status, "That's a lot of messages! Please try again in a few minutes.", "error");
+      } else if (error.status === 400 && error.message) {
+        setStatus(status, error.message, "error"); // e.g. "Email looks invalid."
+      } else {
+        setStatus(status, "Sorry, that didn't go through. Please try again.", "error");
+      }
+    } finally {
+      clearTimeout(slowTimer);
+      button.disabled = false; // runs whether it worked or failed
+    }
   });
 }
 
@@ -183,5 +312,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileMenu();
   initRevealOnScroll();
   initYear();
+  initInterestTabs();
   initContactForm();
 });
