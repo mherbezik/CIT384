@@ -176,22 +176,20 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
 }
 
-/* ---------- Contact layout (flexbox) ---------- */
-.contact {
-  display: flex;
-  gap: var(--space-xl);
-
-  & .contact__info { flex: 1; }
-  & .contact__form { flex: 1.4; }
-}
-
-/* The list of social links next to the form */
+/* ---------- Social links row above the wall ---------- */
 .contact__links {
   display: grid;
   gap: var(--space-sm);
   margin-top: var(--space-md);
 
   & i { width: 1.4em; color: var(--color-accent); }
+
+  /* Modifier: lay the links out side by side instead of stacked */
+  &.contact__links--row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -223,8 +221,7 @@
   .header .header__inner { grid-template-columns: 1fr auto; }
 
   /* Stack side-by-side flex layouts into a column */
-  .about,
-  .contact {
+  .about {
     flex-direction: column;
     gap: var(--space-lg);
   }

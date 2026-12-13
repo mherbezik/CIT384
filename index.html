@@ -12,7 +12,7 @@
   Concepts used in this file (from the HTML/CSS course material):
     HTML5 doctype, head/meta tags, semantic elements (header, nav, main,
     section, article, figure, footer), classes & IDs, lists, anchors,
-    images, forms & input types, datalist, inline SVG, global attributes
+    images, forms & input types (text, file, textarea), inline SVG, global attributes
     (hidden, aria-*), and BEM class naming.
 -->
 <!-- lang helps screen readers + search engines -->
@@ -66,14 +66,16 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/wall.css" />
     <link rel="stylesheet" href="css/animations.css" />
 
     <!-- defer = download now, run after the HTML is ready, in this order.
-         config.js (the address of your message server) → db.js (talks to it)
+         config.js (the address of your wall server) → db.js (talks to it)
          → main.js (the page's behavior, which uses both). -->
     <script src="js/config.js" defer></script>
     <script src="js/db.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/wall.js" defer></script>
   </head>
 
   <body>
@@ -589,82 +591,92 @@
         </div>
       </section>
 
-      <!-- ======================= CONTACT (form elements) ======================= -->
+      <!-- ======================= SAY HI WALL (forum-style comments + database) =======================
+           A visitor leaves a short note (optional name, optional GitHub /
+           Instagram username, ONE optional picture). Notes are saved by my
+           server (server/server.js) in a Render database, and everybody who
+           visits can read them. js/wall.js fills the list in.
+           Until js/config.js has the server's address, it runs in demo mode. -->
       <section class="section section--alt" id="contact">
         <div class="container">
           <h2 class="section__title reveal">Say Hi</h2>
-          <p class="section__subtitle reveal">Send me a message, or tell me what to check out.</p>
+          <p class="section__subtitle reveal">Leave a note on the wall. Anyone who visits can read it.</p>
 
-          <div class="contact reveal">
-            <div class="contact__info">
-              <h3>Find me online</h3>
-              <!-- EDIT ME: real links. target="_blank" opens a new tab;
-                   rel="noopener" is a safety setting that goes with it. -->
-              <ul class="contact__links">
-                <li><i class="fa-brands fa-github"></i> <a href="https://github.com/mherbezik/CIT384" target="_blank" rel="noopener">GitHub</a></li>
-                <li><i class="fa-brands fa-instagram"></i> <a href="https://www.instagram.com/mherbezik/" target="_blank" rel="noopener">Instagram</a></li>
-              </ul>
-            </div>
+          <!-- EDIT ME: real links. target="_blank" opens a new tab;
+               rel="noopener" is a safety setting that goes with it. -->
+          <ul class="contact__links contact__links--row reveal">
+            <li><i class="fa-brands fa-github"></i> <a href="https://github.com/mherbezik/CIT384" target="_blank" rel="noopener">GitHub</a></li>
+            <li><i class="fa-brands fa-instagram"></i> <a href="https://www.instagram.com/mherbezik/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
 
-            <!-- Sends the message to my server (see server/server.js), which
-                 saves it in a Render database. Until js/config.js has the
-                 server's address in it, this runs in demo mode (js/main.js). -->
-            <form class="form contact__form" id="contact-form">
-              <div class="form__group">
-                <label for="name">Name</label>
-                <!-- placeholder = hint text, required = browser checks it for you -->
-                <input type="text" id="name" name="name" maxlength="80" placeholder="Your name" required />
-              </div>
+          <!-- (no "reveal" on this big wrapper: the list grows tall, and the
+               scroll-reveal needs 15% of an element on screen to switch on) -->
+          <div class="wall">
+            <!-- THE FORM: everything is optional except the note itself -->
+            <form class="form wall__form reveal" id="wall-form">
+              <h3 class="wall__heading"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Leave a note</h3>
 
-              <div class="form__group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" maxlength="120" placeholder="you@example.com" required />
-              </div>
-
-              <div class="form__group">
-                <label for="topic">Topic</label>
-                <!-- datalist = suggestions, but visitors can still type their own -->
-                <input type="text" id="topic" name="topic" list="topic-list" maxlength="80" placeholder="Pick or type one" />
-                <datalist id="topic-list">
-                  <option value="Just saying hi"></option>
-                  <option value="Recommendation"></option>
-                  <option value="Collaboration"></option>
-                </datalist>
-              </div>
-
-              <div class="form__group">
-                <label for="mood">Mood</label>
-                <select id="mood" name="mood">
-                  <option value="great">Great 😄</option>
-                  <option value="okay">Okay 🙂</option>
-                  <option value="meh">Meh 😐</option>
-                </select>
-              </div>
-
-              <fieldset>
-                <legend>Reply by</legend>
-                <div class="form__row">
-                  <label><input type="radio" name="reply" value="email" checked /> Email</label>
-                  <label><input type="radio" name="reply" value="text" /> Text</label>
+              <div class="wall__fields">
+                <div class="form__group">
+                  <label for="wall-name">Name <span class="form__hint">(optional)</span></label>
+                  <input type="text" id="wall-name" name="name" maxlength="30" placeholder="Anonymous" autocomplete="nickname" />
                 </div>
-              </fieldset>
+                <div class="form__group">
+                  <label for="wall-github">GitHub <span class="form__hint">(optional)</span></label>
+                  <input type="text" id="wall-github" name="github" maxlength="80" placeholder="username" autocomplete="off" autocapitalize="off" spellcheck="false" />
+                </div>
+                <div class="form__group">
+                  <label for="wall-instagram">Instagram <span class="form__hint">(optional)</span></label>
+                  <input type="text" id="wall-instagram" name="instagram" maxlength="80" placeholder="username" autocomplete="off" autocapitalize="off" spellcheck="false" />
+                </div>
+              </div>
 
               <div class="form__group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="What's up?" required></textarea>
+                <label for="wall-message">Your note</label>
+                <textarea id="wall-message" name="message" rows="4" maxlength="500" placeholder="What's up?" required></textarea>
+                <small class="form__hint form__hint--right" id="wall-chars" aria-hidden="true">0 / 500</small>
+              </div>
+
+              <div class="form__group">
+                <label for="wall-image">Picture <span class="form__hint">(optional, one)</span></label>
+                <!-- accept="image/*" = only picture files. js/wall.js shrinks
+                     the picture and turns it into a small JPEG before sending. -->
+                <input type="file" id="wall-image" accept="image/*" class="wall__file" />
+                <div class="wall__preview" id="wall-preview" hidden>
+                  <img id="wall-preview-img" alt="Preview of the picture you picked" />
+                  <button type="button" class="wall__remove" id="wall-preview-remove">Remove picture</button>
+                </div>
               </div>
 
               <!-- Honeypot: real people never see this field, but spam bots
-                   fill in every field. If it has text, the message is ignored. -->
+                   fill in every field. If it has text, the note is ignored. -->
               <div class="hp" aria-hidden="true">
-                <label for="ct-website">Leave this field empty</label>
-                <input type="text" id="ct-website" name="website" tabindex="-1" autocomplete="off" />
+                <label for="wall-website">Leave this field empty</label>
+                <input type="text" id="wall-website" name="website" tabindex="-1" autocomplete="off" />
               </div>
 
-              <button class="btn btn--violet" type="submit">Send</button>
+              <p class="wall__fineprint">
+                Notes are public. Please don't share anything private. GitHub and Instagram
+                show up as small icon links beside the name. Pictures are shrunk, and
+                hidden data such as the location in a photo is removed.
+              </p>
+
+              <button class="btn btn--violet" type="submit">Post note</button>
               <!-- aria-live: screen readers announce text that appears here -->
-              <p class="form__status" id="form-message" aria-live="polite"></p>
+              <p class="form__status" id="wall-status" aria-live="polite"></p>
             </form>
+
+            <!-- THE WALL: a forum-style list, newest note first -->
+            <div class="wall__board">
+              <div class="wall__bar">
+                <h3 class="wall__heading"><i class="fa-solid fa-comments" aria-hidden="true"></i> The wall</h3>
+                <span class="wall__total" id="wall-total"></span>
+              </div>
+              <p class="wall__note" id="wall-note" aria-live="polite"></p>
+              <ol class="wall__list" id="wall-list" aria-label="Notes left by visitors"></ol>
+              <noscript><p class="wall__note">The wall needs JavaScript to load. Please turn it on to read and leave notes.</p></noscript>
+              <button class="btn btn--teal btn--inline wall__more" id="wall-more" type="button" hidden>Load more notes</button>
+            </div>
           </div>
         </div>
       </section>

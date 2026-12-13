@@ -1,0 +1,256 @@
+/* ==========================================================================
+   wall.css  —  THE "SAY HI" WALL (old-forum-style comment section)
+   --------------------------------------------------------------------------
+   Everything about the note form and the list of notes lives here, so you
+   can restyle (or delete) the wall without touching the rest of the site.
+   All colors come from css/variables.css, so every theme works.
+
+   Class names (BEM style):
+     .wall            the whole block: form on the left, notes on the right
+       .wall__form      the "Leave a note" form (also uses the .form styles)
+       .wall__board     the list side
+         .wall__list      the <ol> of notes
+           .note            one note (a row, like a forum post)
+             .note__avatar    the plain icon tile (same for everyone)
+             .note__head      name, profile icons and date
+             .note__text      the message
+             .note__image     the optional picture
+   ========================================================================== */
+
+/* The HTML  hidden  attribute must always win, even on buttons */
+.wall [hidden] { display: none !important; }
+
+/* ---------- Layout: form beside the list on wide screens ---------- */
+.wall {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  margin-top: var(--space-lg);
+}
+
+/* ">= 900px wide": two columns. "min()" keeps the form from getting too thin. */
+@media (min-width: 900px) {
+  .wall { grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.3fr); }
+}
+
+.wall__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 1.05rem;
+  color: var(--color-accent);
+  letter-spacing: var(--letter-wide);
+  text-transform: uppercase;
+}
+
+/* ---------- The form (extra bits on top of .form in components.css) ---------- */
+.wall__fields { display: grid; gap: var(--space-md); }
+
+.form__hint {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+.form__hint--right { justify-self: end; }
+
+.wall__fineprint {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* The native file picker, with its button painted in the theme colors.
+   ::file-selector-button is the "Choose file" button inside the input. */
+.wall__file {
+  width: 100%;
+  padding: 0.5em;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface-solid);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+
+  &::file-selector-button {
+    margin-right: var(--space-md);
+    padding: 0.5em 1em;
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: transparent;
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
+    transition: background-color var(--transition);
+  }
+  &::file-selector-button:hover { background: color-mix(in srgb, var(--color-accent) 20%, transparent); }
+  &:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+.wall__preview {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+
+  & img {
+    max-width: 120px;
+    max-height: 120px;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+}
+
+.wall__remove {
+  padding: 0.3em 0.8em;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  background: none;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+
+  &:hover { color: var(--color-text); border-color: var(--color-accent-2); }
+}
+
+/* ---------- The list side ---------- */
+.wall__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.wall__total {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* The "Loading..." / "No notes yet" line. :empty hides it when there's no text. */
+.wall__note {
+  margin-bottom: var(--space-sm);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+
+  &:empty { display: none; }
+  &[data-kind="error"] { color: #ff6b6b; }
+}
+
+.wall__more { margin: var(--space-md) auto 0; }
+
+/* The whole list = one dark panel with a chopped corner, like the cards */
+.wall__list {
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+
+  &:empty { display: none; }
+}
+
+/* ---------- One note = one forum row ---------- */
+.note {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-left: 3px solid transparent;
+  transition: border-color var(--transition), background-color var(--transition);
+
+  /* Alternate rows get a slightly different shade, like old forums */
+  &:nth-child(even) { background: color-mix(in srgb, var(--color-text) 5%, transparent); }
+  &:hover { border-left-color: var(--color-accent); }
+  & + .note { border-top: 1px solid var(--color-border); }
+}
+
+/* Plain icon tile. Visitors can't set a profile picture, so it's the same for everyone. */
+.note__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  font-size: 1.3rem;
+  color: var(--color-accent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-accent) 22%, var(--color-surface-solid)), var(--color-surface-solid));
+  border: 1px solid var(--color-border);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.note--anon .note__avatar { color: var(--color-text-muted); }
+
+.note__body { flex: 1; min-width: 0; /* min-width:0 lets long words wrap instead of stretching the row */ }
+
+.note__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem var(--space-sm);
+}
+
+/* ".note .note__name" (two classes) so it beats the daylight theme's
+   [data-theme="daylight"] strong rule in base.css */
+.note .note__name {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--color-accent-3);
+  overflow-wrap: anywhere;
+}
+.note--anon .note__name { color: var(--color-text-muted); font-style: italic; }
+
+.note__links { display: inline-flex; gap: var(--space-sm); }
+.note__link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+
+  &:hover,
+  &:focus-visible { color: var(--color-accent); }
+}
+
+/* margin-left:auto pushes the date to the far right of the row */
+.note__time {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.note__text {
+  margin-top: var(--space-xs);
+  white-space: pre-wrap;        /* keep the visitor's line breaks */
+  overflow-wrap: anywhere;      /* break very long words/links instead of overflowing */
+}
+
+.note__image {
+  display: block;
+  width: fit-content;           /* shrink the link box to the picture's real size... */
+  max-width: min(100%, 260px);  /* ...but never wider than 260px or the row */
+  margin-top: var(--space-sm);
+  line-height: 0;
+  border: 1px solid var(--color-border);
+
+  &:hover,
+  &:focus-visible { border-color: var(--color-accent); }
+
+  & img {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    width: auto;
+    height: auto;
+  }
+}
+
+/* Phones: smaller icon tile so the text gets the room */
+@media (max-width: 480px) {
+  .note { gap: var(--space-sm); padding: var(--space-sm); }
+  .note__avatar { width: 2.4rem; height: 2.4rem; font-size: 1rem; }
+  .note__time { margin-left: 0; flex-basis: 100%; }
+}
