@@ -65,9 +65,13 @@ function needsSsl(url) {
   }
 }
 
+// If the address itself says how to handle encryption (...?sslmode=require,
+// which hosted databases like Neon use), we leave that alone.
+const urlSetsSsl = /[?&]sslmode=/.test(DATABASE_URL);
+
 const pool = new Pool({
   connectionString: DATABASE_URL || undefined,
-  ssl: needsSsl(DATABASE_URL) ? { rejectUnauthorized: false } : false,
+  ssl: urlSetsSsl ? undefined : needsSsl(DATABASE_URL) ? { rejectUnauthorized: false } : false,
   max: 5, // a personal site never needs many connections
 });
 // If an idle connection drops, log it instead of crashing the whole server.

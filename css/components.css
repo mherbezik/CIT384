@@ -313,6 +313,15 @@
   scrollbar-width: thin;                 /* slim scrollbar (Firefox + Chrome) */
   scrollbar-color: var(--color-accent) transparent;
 }
+/* CENTERING: a row with few posters sits in the middle of the page, and a
+   row with too many to fit still scrolls from its left edge.
+   Why not just  justify-content: center?  Because when a centered row
+   overflows, its first posters get cut off on the left and can't be
+   scrolled to. "margin: auto" on the first and last item centers the group
+   only when there is spare room, and collapses to 0 when there isn't. */
+.shelf__row > :first-child { margin-left: auto; }
+.shelf__row > :last-child  { margin-right: auto; }
+
 /* Space between shelves when all of them are showing (no-JS fallback) */
 .shelf + .shelf { margin-top: var(--space-xl); }
 
@@ -376,6 +385,27 @@
 
   & strong { font-size: 0.85rem; }
   & small  { font-size: 0.72rem; color: rgba(255, 255, 255, 0.7); }
+}
+
+/* Real poster images already have their title printed on them, so on devices
+   that can hover (a mouse) the caption stays hidden until you point at the
+   poster. Touch screens have no hover, so they always show the caption.
+   :has(img) = "a poster that contains an <img>" (placeholders keep their caption). */
+/* Real images get full color (the dimmed look is for empty placeholders) */
+.poster__art:has(img) { filter: none; }
+.poster__art:has(img):hover { filter: brightness(1.08); }
+
+@media (hover: hover) {
+  .poster__art:has(img) .poster__caption {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+  .poster__art:has(img):hover .poster__caption,
+  .poster__art:has(img):focus-within .poster__caption {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ==========================================================================
