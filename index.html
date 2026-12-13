@@ -25,7 +25,7 @@
 
     <!-- EDIT ME: page title (shows in the browser tab) and search description -->
     <title>Mher | Personal Portfolio</title>
-    <meta name="description" content="Mher's personal corner of the internet: films, anime, manga, games, music, and what's next." />
+    <meta name="description" content="Mher's personal corner of the internet: films, anime, manga, games and music." />
     <meta name="author" content="Mher" />
 
     <!-- ===== FAVICON (the little icon in the browser tab) =====
@@ -128,7 +128,7 @@
           <h1 class="hero__title">Welcome to my corner of the internet.<span class="cursor" aria-hidden="true">_</span></h1>
           <p class="hero__text">
             A personal space for the things I'm into: films, anime, manga,
-            games, music, and whatever I'm planning to watch or read next.
+            games and music.
           </p>
         </div>
 
@@ -223,15 +223,16 @@
                tab's shelf is shown.
            HOW TO ADD A POSTER: copy one whole <li class="poster"> ... </li>
            block, paste it right after another one in the same shelf, then
-           change the title / year (and add the poster image: save it in
-           images/posters/ and point the <img src="..."> at it). Real posters
-           show their title when you hover over them. -->
+           change four things: the link (href="..."), the title, the year, and
+           the picture (save it in images/posters/ and point <img src="...">
+           at it). Each poster is a link: clicking it opens that page (Spotify,
+           Steam, Letterboxd...) in a new tab. Its title shows when you hover. -->
       <section class="section section--alt" id="interests">
         <div class="container">
           <h2 class="section__title reveal">Interests</h2>
           <p class="section__subtitle reveal">
-            A shelf of the things I love and what's next on my list. Pick a tab
-            and scroll sideways.
+            A shelf of the things I love. Pick a tab, click a poster to open it,
+            and scroll sideways if there are more.
           </p>
 
           <!-- Tab buttons (hidden until JS runs, see .tabs in components.css) -->
@@ -246,8 +247,6 @@
               aria-selected="false" type="button"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Games</button>
             <button class="tabs__btn" role="tab" id="tab-music" aria-controls="shelf-music"
               aria-selected="false" type="button"><i class="fa-solid fa-music" aria-hidden="true"></i> Music</button>
-            <button class="tabs__btn" role="tab" id="tab-next" aria-controls="shelf-next"
-              aria-selected="false" type="button"><i class="fa-solid fa-forward" aria-hidden="true"></i> Up Next</button>
           </div>
 
           <div class="shelves reveal">
@@ -256,54 +255,64 @@
             <h3 class="shelf__title"><i class="fa-solid fa-film" aria-hidden="true"></i> Films I love</h3>
             <ul class="shelf__row">
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <img src="images/posters/film-1.jpg" alt="Poster for Neon Genesis End of Evangelion" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Neon Genesis End of Evangelion</strong>
-                  <small>1997</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/neon-genesis-evangelion-the-end-of-evangelion/" target="_blank" rel="noopener" aria-label="Neon Genesis End of Evangelion (1997) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
+                  <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
+                  <img src="images/posters/film-1.jpg" alt="Poster for Neon Genesis End of Evangelion" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Neon Genesis End of Evangelion</strong>
+                    <small>1997</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <img src="images/posters/film-2.jpg" alt="Poster for Angel&#x27;s Egg" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Angel&#x27;s Egg</strong>
-                  <small>1985</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/angels-egg/" target="_blank" rel="noopener" aria-label="Angel&#x27;s Egg (1985) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
+                  <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
+                  <img src="images/posters/film-2.jpg" alt="Poster for Angel&#x27;s Egg" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Angel&#x27;s Egg</strong>
+                    <small>1985</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <img src="images/posters/film-3.jpg" alt="Poster for Nostalghia" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Nostalghia</strong>
-                  <small>1983</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/nostalgia-1983/" target="_blank" rel="noopener" aria-label="Nostalghia (1983) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
+                  <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
+                  <img src="images/posters/film-3.jpg" alt="Poster for Nostalghia" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Nostalghia</strong>
+                    <small>1983</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <img src="images/posters/film-4.jpg" alt="Poster for The Man Who Sleeps" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>The Man Who Sleeps</strong>
-                  <small>1974</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/the-man-who-sleeps/" target="_blank" rel="noopener" aria-label="The Man Who Sleeps (1974) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
+                  <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
+                  <img src="images/posters/film-4.jpg" alt="Poster for The Man Who Sleeps" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>The Man Who Sleeps</strong>
+                    <small>1974</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #7a4a12; --poster-to: #1a0d05">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <img src="images/posters/film-5.jpg" alt="Poster for The Night of the Hunter" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>The Night of the Hunter</strong>
-                  <small>1955</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/the-night-of-the-hunter/" target="_blank" rel="noopener" aria-label="The Night of the Hunter (1955) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #7a4a12; --poster-to: #1a0d05">
+                  <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
+                  <img src="images/posters/film-5.jpg" alt="Poster for The Night of the Hunter" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>The Night of the Hunter</strong>
+                    <small>1955</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             </ul>
           </div>
@@ -313,44 +322,52 @@
             <h3 class="shelf__title"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Anime I love</h3>
             <ul class="shelf__row">
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <img src="images/posters/anime-1.jpg" alt="Poster for Death Note" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Death Note</strong>
-                  <small>2006</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/death-note-2006/" target="_blank" rel="noopener" aria-label="Death Note (2006) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
+                  <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                  <img src="images/posters/anime-1.jpg" alt="Poster for Death Note" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Death Note</strong>
+                    <small>2006</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <img src="images/posters/anime-2.jpg" alt="Poster for Perfect Blue" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Perfect Blue</strong>
-                  <small>1998</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/perfect-blue/" target="_blank" rel="noopener" aria-label="Perfect Blue (1998) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
+                  <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                  <img src="images/posters/anime-2.jpg" alt="Poster for Perfect Blue" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Perfect Blue</strong>
+                    <small>1998</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
-                <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <img src="images/posters/anime-3.jpg" alt="Poster for Cowboy Bebop" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Cowboy Bebop</strong>
-                  <small>1998</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/cowboy-bebop/" target="_blank" rel="noopener" aria-label="Cowboy Bebop (1998) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
+                  <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                  <img src="images/posters/anime-3.jpg" alt="Poster for Cowboy Bebop" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Cowboy Bebop</strong>
+                    <small>1998</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
-                <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <img src="images/posters/anime-4.jpg" alt="Poster for Samurai Champloo" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Samurai Champloo</strong>
-                  <small>2004</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://letterboxd.com/film/samurai-champloo/" target="_blank" rel="noopener" aria-label="Samurai Champloo (2004) on Letterboxd, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
+                  <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                  <img src="images/posters/anime-4.jpg" alt="Poster for Samurai Champloo" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Samurai Champloo</strong>
+                    <small>2004</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             </ul>
           </div>
@@ -360,24 +377,28 @@
             <h3 class="shelf__title"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Manga I love</h3>
             <ul class="shelf__row">
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-book-open" aria-hidden="true"></i>
-                <img src="images/posters/manga-1.jpg" alt="Cover of Fire Punch, volume 1" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Fire Punch</strong>
-                  <small>2016</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://shorturl.at/EuWk1" target="_blank" rel="noopener" aria-label="Fire Punch (2016) on its manga page, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
+                  <i class="poster__icon fa-solid fa-book-open" aria-hidden="true"></i>
+                  <img src="images/posters/manga-1.jpg" alt="Cover of Fire Punch, volume 1" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Fire Punch</strong>
+                    <small>2016</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-book-open" aria-hidden="true"></i>
-                <img src="images/posters/manga-2.jpg" alt="Cover of One-Punch Man, volume 1" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>One-Punch Man</strong>
-                  <small>2012</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://shorturl.at/Beubd" target="_blank" rel="noopener" aria-label="One-Punch Man (2012) on its manga page, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
+                  <i class="poster__icon fa-solid fa-book-open" aria-hidden="true"></i>
+                  <img src="images/posters/manga-2.jpg" alt="Cover of One-Punch Man, volume 1" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>One-Punch Man</strong>
+                    <small>2012</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             </ul>
           </div>
@@ -387,54 +408,64 @@
             <h3 class="shelf__title"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Games I love</h3>
             <ul class="shelf__row">
             <li class="poster poster--box">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
-                <img src="images/posters/games-1.jpg" alt="Cover art for Hollow Knight" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Hollow Knight</strong>
-                  <small>2017</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://store.steampowered.com/app/367520/Hollow_Knight/" target="_blank" rel="noopener" aria-label="Hollow Knight (2017) on Steam, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
+                  <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
+                  <img src="images/posters/games-1.jpg" alt="Cover art for Hollow Knight" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Hollow Knight</strong>
+                    <small>2017</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster poster--box">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
-                <img src="images/posters/games-2.jpg" alt="Cover art for Dead Cells" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Dead Cells</strong>
-                  <small>2018</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://store.steampowered.com/app/588650/Dead_Cells/" target="_blank" rel="noopener" aria-label="Dead Cells (2018) on Steam, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
+                  <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
+                  <img src="images/posters/games-2.jpg" alt="Cover art for Dead Cells" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Dead Cells</strong>
+                    <small>2018</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster poster--box">
-              <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
-                <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
-                <img src="images/posters/games-3.jpg" alt="Cover art for Elden Ring" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Elden Ring</strong>
-                  <small>2022</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" rel="noopener" aria-label="Elden Ring (2022) on Steam, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
+                  <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
+                  <img src="images/posters/games-3.jpg" alt="Cover art for Elden Ring" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Elden Ring</strong>
+                    <small>2022</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster poster--box">
-              <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
-                <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
-                <img src="images/posters/games-4.jpg" alt="Cover art for Swords &amp; Souls Neverseen" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Swords &amp; Souls Neverseen</strong>
-                  <small>2019</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://store.steampowered.com/app/679900/Swords_Souls_Neverseen/" target="_blank" rel="noopener" aria-label="Swords &amp; Souls Neverseen (2019) on Steam, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
+                  <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
+                  <img src="images/posters/games-4.jpg" alt="Cover art for Swords &amp; Souls Neverseen" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Swords &amp; Souls Neverseen</strong>
+                    <small>2019</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster poster--box">
-              <figure class="poster__art" style="--poster-from: #7a4a12; --poster-to: #1a0d05">
-                <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
-                <img src="images/posters/games-5.jpg" alt="Cover art for Who&#x27;s Lila?" loading="lazy" />
-                <figcaption class="poster__caption">
-                  <strong>Who&#x27;s Lila?</strong>
-                  <small>2022</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://store.steampowered.com/app/1697700/Whos_Lila/" target="_blank" rel="noopener" aria-label="Who&#x27;s Lila? (2022) on Steam, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #7a4a12; --poster-to: #1a0d05">
+                  <i class="poster__icon fa-solid fa-gamepad" aria-hidden="true"></i>
+                  <img src="images/posters/games-5.jpg" alt="Cover art for Who&#x27;s Lila?" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Who&#x27;s Lila?</strong>
+                    <small>2022</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             </ul>
           </div>
@@ -444,252 +475,52 @@
             <h3 class="shelf__title"><i class="fa-solid fa-music" aria-hidden="true"></i> Music I love</h3>
             <ul class="shelf__row">
             <li class="poster poster--square">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/music-1.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Album title 1</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://open.spotify.com/album/5lEphbceIgaK1XxWeSrC9E" target="_blank" rel="noopener" aria-label="Heaven or Las Vegas (1990) on Spotify, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
+                  <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
+                  <img src="images/posters/music-1.jpg" alt="Album cover for Heaven or Las Vegas" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Heaven or Las Vegas</strong>
+                    <small>1990</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster poster--square">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/music-2.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Album title 2</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://open.spotify.com/album/7pBPB9vwqCMLKNmUCK4k62" target="_blank" rel="noopener" aria-label="Treasure (1984) on Spotify, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
+                  <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
+                  <img src="images/posters/music-2.jpg" alt="Album cover for Treasure" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Treasure</strong>
+                    <small>1984</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster poster--square">
-              <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
-                <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/music-3.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Album title 3</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://open.spotify.com/album/7sGYAV0xv7ZfAMzIpMl8m1" target="_blank" rel="noopener" aria-label="Twilight (2001) on Spotify, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
+                  <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
+                  <img src="images/posters/music-3.jpg" alt="Album cover for Twilight" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Twilight</strong>
+                    <small>2001</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             <li class="poster poster--square">
-              <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
-                <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/music-4.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Album title 4</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster poster--square">
-              <figure class="poster__art" style="--poster-from: #7a4a12; --poster-to: #1a0d05">
-                <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/music-5.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Album title 5</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            </ul>
-          </div>
-
-          <!-- ===== SHELF: Up Next (four small rows inside one tab) ===== -->
-          <div class="shelf" id="shelf-next" role="tabpanel" aria-labelledby="tab-next">
-            <h3 class="shelf__title"><i class="fa-solid fa-forward" aria-hidden="true"></i> Up next: what I plan to read &amp; watch</h3>
-            <h4 class="shelf__heading"><i class="fa-solid fa-book" aria-hidden="true"></i> Books to read</h4>
-            <ul class="shelf__row">
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-book" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-books-1.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Book title 1</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-book" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-books-2.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Book title 2</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
-                <i class="poster__icon fa-solid fa-book" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-books-3.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Book title 3</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
-                <i class="poster__icon fa-solid fa-book" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-books-4.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Book title 4</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            </ul>
-            <h4 class="shelf__heading"><i class="fa-solid fa-film" aria-hidden="true"></i> Movies to watch</h4>
-            <ul class="shelf__row">
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-movies-1.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Movie title 1</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-movies-2.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Movie title 2</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-movies-3.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Movie title 3</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
-                <i class="poster__icon fa-solid fa-film" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-movies-4.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Movie title 4</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            </ul>
-            <h4 class="shelf__heading"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Anime to watch</h4>
-            <ul class="shelf__row">
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-anime-1.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Anime title 1</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-anime-2.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Anime title 2</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
-                <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-anime-3.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Anime title 3</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
-                <i class="poster__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-anime-4.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Anime title 4</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            </ul>
-            <h4 class="shelf__heading"><i class="fa-solid fa-tv" aria-hidden="true"></i> Shows to watch</h4>
-            <ul class="shelf__row">
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #7a2f4a; --poster-to: #1a0a12">
-                <i class="poster__icon fa-solid fa-tv" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-shows-1.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Show title 1</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #1f4c7a; --poster-to: #08141f">
-                <i class="poster__icon fa-solid fa-tv" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-shows-2.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Show title 2</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #16604f; --poster-to: #06161a">
-                <i class="poster__icon fa-solid fa-tv" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-shows-3.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Show title 3</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="poster">
-              <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
-                <i class="poster__icon fa-solid fa-tv" aria-hidden="true"></i>
-                <!-- EDIT ME (optional poster image): paste this line right here, then fix the file name + alt text:
-                     <img src="images/posters/next-shows-4.jpg" alt="Poster for TITLE" loading="lazy" /> -->
-                <figcaption class="poster__caption">
-                  <strong>Show title 4</strong>
-                  <small>Year or note</small>
-                </figcaption>
-              </figure>
+              <a class="poster__link" href="https://open.spotify.com/album/52MMrcUtar0coGVHULkuQ9" target="_blank" rel="noopener" aria-label="Head Over Heels (1983) on Spotify, opens in a new tab">
+                <figure class="poster__art" style="--poster-from: #4b3a86; --poster-to: #0d0b1f">
+                  <i class="poster__icon fa-solid fa-music" aria-hidden="true"></i>
+                  <img src="images/posters/music-4.jpg" alt="Album cover for Head Over Heels" loading="lazy" />
+                  <figcaption class="poster__caption">
+                    <strong>Head Over Heels</strong>
+                    <small>1983</small>
+                  </figcaption>
+                </figure>
+              </a>
             </li>
             </ul>
           </div>

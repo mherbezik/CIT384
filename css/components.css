@@ -291,17 +291,6 @@
   color: var(--color-accent);
   & i { margin-right: 0.4em; }
 }
-.shelf__heading {
-  margin: var(--space-lg) 0 var(--space-md);
-  padding-bottom: var(--space-xs);
-  border-bottom: 1px solid var(--color-border);
-  font-size: 0.9rem;
-  letter-spacing: var(--letter-wide);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  & i { color: var(--color-accent-2); margin-right: 0.4em; }
-}
-
 /* The shelf row: a flex row that scrolls sideways.
    scroll-snap makes each poster "click" into place as you swipe/scroll. */
 .shelf__row {
@@ -324,6 +313,21 @@
 
 /* Space between shelves when all of them are showing (no-JS fallback) */
 .shelf + .shelf { margin-top: var(--space-xl); }
+
+/* The whole poster is a link (<a class="poster__link">) */
+.poster__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+/* A little arrow after the year says "this opens another site" */
+.poster__link .poster__caption small::after { content: " \2197"; }
 
 /* ---------- Poster ----------
    --poster-ratio sets the shape (aspect-ratio: width / height). Modifier
@@ -402,7 +406,7 @@
     transition: opacity var(--transition), transform var(--transition);
   }
   .poster__art:has(img):hover .poster__caption,
-  .poster__art:has(img):focus-within .poster__caption {
+  .poster__link:focus-visible .poster__caption {
     opacity: 1;
     transform: none;
   }
