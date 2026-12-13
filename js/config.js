@@ -26,7 +26,7 @@
 
 window.SITE_CONFIG = {
   // EDIT ME: the web address of your server on Render
-  API_URL: "",
+  API_URL: "https://mher-portfolio-api.onrender.com",
 
   // How long (seconds) one browser must wait between notes.
   // This is a friendly speed bump; the server enforces its own limit too.
